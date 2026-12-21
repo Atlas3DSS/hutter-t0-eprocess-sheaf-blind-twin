@@ -86,6 +86,13 @@ Real cold-HBM multi-layer ring (`12 × (4096 × 11008)` = `1,082.13 MB` FP16 vs 
   - **Async CPU Chinese-Typewriter Fixed-Lag Mid-Air Refuel (`45.92M` `kmeans64`):** `99.84%` overlap (`0.709 ms` GPU bubble across `1,667.84 ms` GPU / `454.97 ms` CPU, `fixed_lag_det_sha256 = a247e20b9d28ee07`); cut static `1.59319 -> 1.58545 bpb` (`-0.00774 bpb` for `1,536 B` Cube Map). Win-Close bolt fired `47,674` times at `94.681%` precision, saving `25.25%` Step-2 compute, while proving untrained cold loop-2 reuse perturbs logits (`+0.00041 bpb`) and requires loop-aware QAT training.
 - **`P2/P3/P4` Prefill Silicon Probes (`Tesla V100`, `1.16s`):** `P2` depth-ramp `2/8 -> 3/8 -> 4/8` KV rim cut deep-4L rel-L2 error `2.58×` vs static `2/8` (`0.0790 -> 0.0306`, `cos = 0.9987`); `P3` canonical-prefix Radix split raised cache hits `0% -> 86.9%` (`2.93×` TTFT speedup); `P4` `+log(k)` multiplicity-weighted pointer dedup achieved `1.32e-6` rel-L2 invariance at `8.50×` KV compression vs `0.4865` naive corruption.
 
+### 7. `W10-6` Stage α1 Middle-Layer Loop Falsifier (`Blackwell PRO 6000`, `337.1s`, `0 B` swap)
+
+Directly tests trained-in-loop `8L -> 12` effective layers (`blocks 2..5` looped twice, `27.82M` params, `10.55 MB` `.xz S2` — `26%` fewer weights / `-3.71 MB` S2) vs `12L 1-pass` (`37.52M`, `14.26 MB` S2) under `3.000 bpw 6-gon` QAT/STE:
+- **Exact Toggle-OFF Parity:** `toggle_off_max_abs_diff = 0.0` (`toggle_off_exact_zero_parity = true`).
+- **Trained Loop-2 Fixes Cold-Loop Failure:** `sep_rmsnorm_loop2_8L_3bpw` improved Pass 1 (`1.75946`) $\to$ Pass 2 (`1.75262`, **`-0.00684 bpb`**) and beat `shared_rmsnorm_loop2_8L_3bpw` on every metric (`-0.00131` static, `16.3%` stronger loop-2 lift, `219.58` vs `219.64 MB` vs `221.34 MB` `12L 1-pass` — **`-1.77 MB` net win over `12L`** for `+6.7 KB` of separate RMSNorm parameters).
+- **Win-Close Early-Exit + Async CPU Refuel Beats `37.52M` `12L` Static:** With Win-Close early-exit (`19.12%` loop-2 compute saved, `94.52%` precision) + `1,536 B` Cube-Map async CPU refuel (`99.84%` overlap, `0.694 ms` GPU bubble), the `27.82M` `8L` looped model reached **`1.73638 bpb`**, beating the `37.52M` `12L 1-pass` baseline (`1.73757 bpb`) with `26%` fewer weights and `19.12%` less loop-2 compute.
+
 ## Repository Map
 
 - [prereg/PRIORS_T0.json](prereg/PRIORS_T0.json) — Locked `50/50` `t == 0` priors and verified baseline stats.
@@ -93,7 +100,7 @@ Real cold-HBM multi-layer ring (`12 × (4096 × 11008)` = `1,082.13 MB` FP16 vs 
 - [prereg/MTD_FALLOUT_4BIT_BOARD.md](prereg/MTD_FALLOUT_4BIT_BOARD.md) — Public synthesis of the blind 2×2 symmetric audit (`24` nogoods, `20` tensions, `16` missing 1-bit observables; zero conclusions).
 - [prereg/Z5_PENTAGON_PENTAGRAM_INTERFEROMETER_FRINGES.md](prereg/Z5_PENTAGON_PENTAGRAM_INTERFEROMETER_FRINGES.md) — 5-round alternating-polarity `Z_5` Pentagon $\leftrightarrow$ Pentagram Dicke interferometer fringe table (`20/20` blind cells).
 - [prereg/PREREG_HUTTER_T0_BLIND_EXP.json](prereg/PREREG_HUTTER_T0_BLIND_EXP.json) — Locked Stage-0 strictly blind experimental protocol.
-- [evidence/](evidence/) — Live measured `W10-2`, `W10-3`, `W10-3B`, `W10-4 v2`, `W10-5` (`45.92M`), `P2/P3/P4`, and 4-GPU `P6 v2` cold-HBM CUDA JSON evidence (`11` files).
+- [evidence/](evidence/) — Live measured `W10-2`, `W10-3`, `W10-3B`, `W10-4 v2`, `W10-5` (`45.92M`), `W10-6` (Stage α1 loop), `P2/P3/P4`, and 4-GPU `P6 v2` cold-HBM CUDA JSON evidence (`12` files).
 - [scripts/chemistry_3bpw_lut_gemm_hbm_v2.cu](scripts/chemistry_3bpw_lut_gemm_hbm_v2.cu), [scripts/hutter_t0_blind_mixer_and_distant_copy_pilot.py](scripts/hutter_t0_blind_mixer_and_distant_copy_pilot.py), [scripts/chemistry_eprocess_sheaf_poppers.py](scripts/chemistry_eprocess_sheaf_poppers.py), [scripts/chemistry_z5_interferometer_brine_ratchet.py](scripts/chemistry_z5_interferometer_brine_ratchet.py) — Verified CUDA `3.000 bpw` kernel, causal mixers, anytime e-process poppers, `Z_5` router, and `TelescopingSeedSpreaderCascade` + `Tap-the-Pool` implementation.
 - [tests/test_hutter_t0_blind_exp.py](tests/test_hutter_t0_blind_exp.py), [tests/test_chemistry_z5_interferometer_brine_ratchet.py](tests/test_chemistry_z5_interferometer_brine_ratchet.py), & [scripts/verify_hutter_repo.py](scripts/verify_hutter_repo.py) — Deterministic tests (`7/7` PASS) and repository integrity verifier.
 
