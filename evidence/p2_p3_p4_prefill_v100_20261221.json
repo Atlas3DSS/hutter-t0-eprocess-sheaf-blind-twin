@@ -1,0 +1,78 @@
+{
+  "experiment_id": "EXP12-P2-P3-P4-PREFILL-SILICON-PROBES",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "certifies_zero_unknowns": false,
+  "probe_p2_depth_ramp_kv_rim": {
+    "context_len": 4096,
+    "layers": 12,
+    "needle_pos": 137,
+    "fp16_needle_attn_mass_mean": 0.00039,
+    "policies": {
+      "fp16_ref": {
+        "avg_rel_l2_err": 0.0,
+        "deep_4layers_rel_l2_err": 0.0,
+        "avg_cosine_sim": 1.0,
+        "needle_top1_recall": 0.0,
+        "kv_total_mb": 402.653,
+        "kv_compression_vs_fp16": 1.0,
+        "eval_ms": 115.69
+      },
+      "uniform_3bit_no_rim": {
+        "avg_rel_l2_err": 0.36286,
+        "deep_4layers_rel_l2_err": 0.347904,
+        "avg_cosine_sim": 0.935975,
+        "needle_top1_recall": 0.0,
+        "kv_total_mb": 75.497,
+        "kv_compression_vs_fp16": 5.333,
+        "eval_ms": 55.88
+      },
+      "uniform_rim_2of8": {
+        "avg_rel_l2_err": 0.073853,
+        "deep_4layers_rel_l2_err": 0.078979,
+        "avg_cosine_sim": 0.997211,
+        "needle_top1_recall": 0.0,
+        "kv_total_mb": 182.452,
+        "kv_compression_vs_fp16": 2.207,
+        "eval_ms": 110.43
+      },
+      "depth_ramp_2_3_4of8": {
+        "avg_rel_l2_err": 0.048716,
+        "deep_4layers_rel_l2_err": 0.030607,
+        "avg_cosine_sim": 0.998663,
+        "needle_top1_recall": 0.0,
+        "kv_total_mb": 223.347,
+        "kv_compression_vs_fp16": 1.803,
+        "eval_ms": 68.37
+      }
+    }
+  },
+  "probe_p3_radix_prefix_split": {
+    "unsplit_dynamic_stamp_first": {
+      "requests": 64,
+      "radix_block_hit_rate": 0.0,
+      "total_recomputed_tokens": 148480,
+      "avg_prefill_ms_per_req": 1.462
+    },
+    "split_canonical_prefix_first": {
+      "requests": 64,
+      "radix_block_hit_rate": 0.86897,
+      "total_recomputed_tokens": 19456,
+      "avg_prefill_ms_per_req": 0.499
+    },
+    "ttft_speedup_from_split": 2.93
+  },
+  "probe_p4_multiplicity_pointer_dedup": {
+    "expanded_kv_tokens": 544,
+    "dedup_unique_kv_tokens": 64,
+    "kv_memory_compression_ratio": 8.5,
+    "naive_unweighted_dedup_err": {
+      "max_abs_err": 0.24088477,
+      "rel_l2_err": 0.48654577
+    },
+    "exact_log_k_weighted_dedup_err": {
+      "max_abs_err": 1.1e-06,
+      "rel_l2_err": 1.32e-06
+    }
+  },
+  "elapsed_s": 1.16
+}

@@ -77,6 +77,15 @@ Real cold-HBM multi-layer ring (`12 × (4096 × 11008)` = `1,082.13 MB` FP16 vs 
 
 - On Blackwell (`96 MB` L2), a single reusable `90.2 MB` FP16 Layer Drop-Tank stays L2-resident and beats cold-HBM cuBLAS FP16 even via Tensor Cores at `M=1` (`1.044×`), `M=4` (`1.040×`), and `M=16` (`1.012×`) with `0.0` error.
 
+### 6. `W10-5` (`45.92M` Flagship Blackwell PRO 6000) & `P2/P3/P4` Prefill Silicon Probes (`V100`)
+
+- **`W10-5` (`45.92M` `V=16384`, `2000` steps `10M..85M`, `784.5s`, `0 B` swap):**
+  - `bf16_46m_control`: `static = 1.57334` | `online B=4 = 1.54191` | `s2_xz = 64.49 MB` | `proj_1GB_B4 = 257.37 MB`.
+  - `kmeans64_46m_3bpw_qat` (`+512 B`): `static = 1.59338` | `online B=4 = 1.55363` | `s2_xz = 18.34 MB` (`-46.15 MB`) | `proj_1GB_B4 = 212.68 MB`.
+  - **`6gon_46m_3bpw_qat` (`0 B`):** `static = 1.59346` | `online B=4 = 1.55441` | `online B=1 = 1.59608` | **`s2_xz = 17.89 MB` (`-452 KB` smaller than `kmeans64`)** | **`proj_1GB_B4 = 212.32 MB` (#1, `-45.04 MB` vs BF16!)**.
+  - **Async CPU Chinese-Typewriter Fixed-Lag Mid-Air Refuel (`45.92M` `kmeans64`):** `99.84%` overlap (`0.709 ms` GPU bubble across `1,667.84 ms` GPU / `454.97 ms` CPU, `fixed_lag_det_sha256 = a247e20b9d28ee07`); cut static `1.59319 -> 1.58545 bpb` (`-0.00774 bpb` for `1,536 B` Cube Map). Win-Close bolt fired `47,674` times at `94.681%` precision, saving `25.25%` Step-2 compute, while proving untrained cold loop-2 reuse perturbs logits (`+0.00041 bpb`) and requires loop-aware QAT training.
+- **`P2/P3/P4` Prefill Silicon Probes (`Tesla V100`, `1.16s`):** `P2` depth-ramp `2/8 -> 3/8 -> 4/8` KV rim cut deep-4L rel-L2 error `2.58×` vs static `2/8` (`0.0790 -> 0.0306`, `cos = 0.9987`); `P3` canonical-prefix Radix split raised cache hits `0% -> 86.9%` (`2.93×` TTFT speedup); `P4` `+log(k)` multiplicity-weighted pointer dedup achieved `1.32e-6` rel-L2 invariance at `8.50×` KV compression vs `0.4865` naive corruption.
+
 ## Repository Map
 
 - [prereg/PRIORS_T0.json](prereg/PRIORS_T0.json) — Locked `50/50` `t == 0` priors and verified baseline stats.
@@ -84,7 +93,7 @@ Real cold-HBM multi-layer ring (`12 × (4096 × 11008)` = `1,082.13 MB` FP16 vs 
 - [prereg/MTD_FALLOUT_4BIT_BOARD.md](prereg/MTD_FALLOUT_4BIT_BOARD.md) — Public synthesis of the blind 2×2 symmetric audit (`24` nogoods, `20` tensions, `16` missing 1-bit observables; zero conclusions).
 - [prereg/Z5_PENTAGON_PENTAGRAM_INTERFEROMETER_FRINGES.md](prereg/Z5_PENTAGON_PENTAGRAM_INTERFEROMETER_FRINGES.md) — 5-round alternating-polarity `Z_5` Pentagon $\leftrightarrow$ Pentagram Dicke interferometer fringe table (`20/20` blind cells).
 - [prereg/PREREG_HUTTER_T0_BLIND_EXP.json](prereg/PREREG_HUTTER_T0_BLIND_EXP.json) — Locked Stage-0 strictly blind experimental protocol.
-- [evidence/](evidence/) — Live measured `W10-2`, `W10-3`, `W10-3B`, `W10-4 v2`, and 4-GPU `P6 v2` cold-HBM CUDA JSON evidence (`9` files).
+- [evidence/](evidence/) — Live measured `W10-2`, `W10-3`, `W10-3B`, `W10-4 v2`, `W10-5` (`45.92M`), `P2/P3/P4`, and 4-GPU `P6 v2` cold-HBM CUDA JSON evidence (`11` files).
 - [scripts/chemistry_3bpw_lut_gemm_hbm_v2.cu](scripts/chemistry_3bpw_lut_gemm_hbm_v2.cu), [scripts/hutter_t0_blind_mixer_and_distant_copy_pilot.py](scripts/hutter_t0_blind_mixer_and_distant_copy_pilot.py), [scripts/chemistry_eprocess_sheaf_poppers.py](scripts/chemistry_eprocess_sheaf_poppers.py), [scripts/chemistry_z5_interferometer_brine_ratchet.py](scripts/chemistry_z5_interferometer_brine_ratchet.py) — Verified CUDA `3.000 bpw` kernel, causal mixers, anytime e-process poppers, `Z_5` router, and `TelescopingSeedSpreaderCascade` + `Tap-the-Pool` implementation.
 - [tests/test_hutter_t0_blind_exp.py](tests/test_hutter_t0_blind_exp.py), [tests/test_chemistry_z5_interferometer_brine_ratchet.py](tests/test_chemistry_z5_interferometer_brine_ratchet.py), & [scripts/verify_hutter_repo.py](scripts/verify_hutter_repo.py) — Deterministic tests (`7/7` PASS) and repository integrity verifier.
 
