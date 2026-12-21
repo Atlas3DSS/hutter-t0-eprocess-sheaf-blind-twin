@@ -50,6 +50,12 @@ Rather than assuming our last-best Hutter setup (`Stage 3D-2`: `148.82 MB` proje
 
 - **Empirical Regime Split Proved:** QAT/STE collapses the `3.000 bpw` KL gap vs BF16 from `+1.90 bpb` (PTQ) down to **`+0.0088 bpb` (`99.5%` recovery)** and beats full BF16 by **`-13.54 MB`** net projected `S1 + S2`. Crucially, **PTQ and QAT invert the lattice winner**: `8gon_matched_shells` wins frozen-weight PTQ (`-0.431 bpb`), whereas under QAT/STE, **`kmeans64_s2_accounted_qat`** wins online streaming (`232.90 MB`) and flat **`6gon_uniform_weyl_a2_qat`** wins `.xz S2` entropy (`-124.5 KB`) and static `S1+S2` (`244.98 MB`).
 
+### 3. `W10-4 v2` Static PTQ Titrated Dither & Cross-Seam Error Diffusion Falsifier (`RTX 3090`, 3-Seed Verification)
+
+- **Baseline (`BF16 = 2.45857 bpb`, unseen `95M..97M`):** Deterministic `3.000 bpw` PTQ snaps to `4.18718 bpb` (`8gon_matched_shells`, `+1.729`) and `4.18400 bpb` (`6gon_uniform_weyl_a2`, `+1.725`).
+- **Arm 1 (Titrated White Dither, Philox 3-Seed Check):** Multi-seed verification killed single-seed PTQ cliff dips (`8-gon` `sigma=0.020`: mean `4.22980 bpb`, `+0.043` worse, `seeds=[4.12362, 4.29440, 4.27139]`; `6-gon` `sigma=0.020`: mean `4.31856 bpb`, `+0.135` worse, `seeds=[4.17835, 4.47490, 4.30244]`). Static PTQ noise exhibits `±0.17 bpb` cliff jitter rather than a repeatable phase-change knee.
+- **Arm 2A (1D Adjacent-Pair Seam Diffusion) & Arm 2B (2D-Vector Hessian Untouched-Column Diffusion):** 1D diffusion hurt almost every sweep point (`+0.013..+0.754 bpb`); 2D Hessian untouched-column diffusion (FP64 Cholesky with adaptive ridge) yielded at most `-0.00943 bpb` on `6-gon` (`beta=+0.75`) and was flat-to-negative on `8-gon` (`+0.0015..+0.0162 bpb`), leaving `+1.72 bpb` static PTQ damage untouched compared to `+0.0088 bpb` under QAT/STE motion.
+
 ## Repository Map
 
 - [prereg/PRIORS_T0.json](prereg/PRIORS_T0.json) — Locked `50/50` `t == 0` priors and verified baseline stats.
@@ -57,7 +63,7 @@ Rather than assuming our last-best Hutter setup (`Stage 3D-2`: `148.82 MB` proje
 - [prereg/MTD_FALLOUT_4BIT_BOARD.md](prereg/MTD_FALLOUT_4BIT_BOARD.md) — Public synthesis of the blind 2×2 symmetric audit (`24` nogoods, `20` tensions, `16` missing 1-bit observables; zero conclusions).
 - [prereg/Z5_PENTAGON_PENTAGRAM_INTERFEROMETER_FRINGES.md](prereg/Z5_PENTAGON_PENTAGRAM_INTERFEROMETER_FRINGES.md) — 5-round alternating-polarity `Z_5` Pentagon $\leftrightarrow$ Pentagram Dicke interferometer fringe table (`20/20` blind cells).
 - [prereg/PREREG_HUTTER_T0_BLIND_EXP.json](prereg/PREREG_HUTTER_T0_BLIND_EXP.json) — Locked Stage-0 strictly blind experimental protocol.
-- [evidence/exp12_w10_2_gpu_tracks_a1_b_c_20261221.json](evidence/exp12_w10_2_gpu_tracks_a1_b_c_20261221.json), [evidence/exp12_w10_2_cpu_track_a2_20261221.json](evidence/exp12_w10_2_cpu_track_a2_20261221.json), [evidence/exp12_w10_3_8gon_qat_ste_enwik8_20261221.json](evidence/exp12_w10_3_8gon_qat_ste_enwik8_20261221.json) — Live measured `W10-2` and `W10-3` GPU/CPU JSON evidence.
+- [evidence/exp12_w10_2_gpu_tracks_a1_b_c_20261221.json](evidence/exp12_w10_2_gpu_tracks_a1_b_c_20261221.json), [evidence/exp12_w10_2_cpu_track_a2_20261221.json](evidence/exp12_w10_2_cpu_track_a2_20261221.json), [evidence/exp12_w10_3_8gon_qat_ste_enwik8_20261221.json](evidence/exp12_w10_3_8gon_qat_ste_enwik8_20261221.json), [evidence/exp12_w10_4_titrated_dither_and_seam_diffusion_20261221.json](evidence/exp12_w10_4_titrated_dither_and_seam_diffusion_20261221.json) — Live measured `W10-2`, `W10-3`, and `W10-4 v2` GPU/CPU JSON evidence.
 - [scripts/hutter_t0_blind_mixer_and_distant_copy_pilot.py](scripts/hutter_t0_blind_mixer_and_distant_copy_pilot.py), [scripts/chemistry_eprocess_sheaf_poppers.py](scripts/chemistry_eprocess_sheaf_poppers.py), [scripts/chemistry_z5_interferometer_brine_ratchet.py](scripts/chemistry_z5_interferometer_brine_ratchet.py) — Verified causal mixers, anytime e-process poppers, `Z_5` router, and `TelescopingSeedSpreaderCascade` + `Tap-the-Pool` implementation.
 - [tests/test_hutter_t0_blind_exp.py](tests/test_hutter_t0_blind_exp.py), [tests/test_chemistry_z5_interferometer_brine_ratchet.py](tests/test_chemistry_z5_interferometer_brine_ratchet.py), & [scripts/verify_hutter_repo.py](scripts/verify_hutter_repo.py) — Deterministic tests (`7/7` PASS) and repository integrity verifier.
 
