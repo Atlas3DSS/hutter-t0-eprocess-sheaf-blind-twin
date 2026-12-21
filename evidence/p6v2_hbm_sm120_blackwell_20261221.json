@@ -1,0 +1,20 @@
+{
+  "experiment_id": "P6-V2-HBM-RING-3BPW-HALF2-LUT-GEMM",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition", "sm": "120", "sm_count": 188,
+  "ring_layers": 12, "K": 4096, "N": 11008,
+  "ring_fp16_mb": 1082.13, "ring_3bpw_mb": 219.81,
+  "certifies_zero_unknowns": false,
+  "benchmarks": [
+    {"M": 1, "cublas_fp16_ms": 0.0581, "cublas_hbm_gbps": 1551.5, "gemv_half2_3bpw_ms": 0.0303, "gemv_speedup_vs_cublas": 1.918, "gemv_rel_l2_err": 3.232e-04, "droptank_tc_ms": 0.0557, "droptank_speedup_vs_cublas": 1.044, "droptank_rel_l2_err": 0.000e+00, "best_mode": "fused_half2_shmem_gemv", "best_speedup_vs_cublas": 1.918}
+,
+    {"M": 4, "cublas_fp16_ms": 0.0569, "cublas_hbm_gbps": 1584.2, "gemv_half2_3bpw_ms": 0.0428, "gemv_speedup_vs_cublas": 1.329, "gemv_rel_l2_err": 3.230e-04, "droptank_tc_ms": 0.0547, "droptank_speedup_vs_cublas": 1.040, "droptank_rel_l2_err": 0.000e+00, "best_mode": "fused_half2_shmem_gemv", "best_speedup_vs_cublas": 1.329}
+,
+    {"M": 16, "cublas_fp16_ms": 0.0571, "cublas_hbm_gbps": 1579.1, "gemv_half2_3bpw_ms": -1.0000, "gemv_speedup_vs_cublas": -1.000, "gemv_rel_l2_err": 0.000e+00, "droptank_tc_ms": 0.0564, "droptank_speedup_vs_cublas": 1.012, "droptank_rel_l2_err": 0.000e+00, "best_mode": "droptank_dequant_tc", "best_speedup_vs_cublas": 1.012}
+,
+    {"M": 128, "cublas_fp16_ms": 0.0701, "cublas_hbm_gbps": 1286.6, "gemv_half2_3bpw_ms": -1.0000, "gemv_speedup_vs_cublas": -1.000, "gemv_rel_l2_err": 0.000e+00, "droptank_tc_ms": 0.0811, "droptank_speedup_vs_cublas": 0.865, "droptank_rel_l2_err": 0.000e+00, "best_mode": "droptank_dequant_tc", "best_speedup_vs_cublas": 0.865}
+,
+    {"M": 512, "cublas_fp16_ms": 0.1337, "cublas_hbm_gbps": 674.7, "gemv_half2_3bpw_ms": -1.0000, "gemv_speedup_vs_cublas": -1.000, "gemv_rel_l2_err": 0.000e+00, "droptank_tc_ms": 0.1582, "droptank_speedup_vs_cublas": 0.845, "droptank_rel_l2_err": 0.000e+00, "best_mode": "droptank_dequant_tc", "best_speedup_vs_cublas": 0.845}
+,
+    {"M": 2048, "cublas_fp16_ms": 0.4833, "cublas_hbm_gbps": 186.6, "gemv_half2_3bpw_ms": -1.0000, "gemv_speedup_vs_cublas": -1.000, "gemv_rel_l2_err": 0.000e+00, "droptank_tc_ms": 0.5205, "droptank_speedup_vs_cublas": 0.929, "droptank_rel_l2_err": 0.000e+00, "best_mode": "droptank_dequant_tc", "best_speedup_vs_cublas": 0.929}
+  ]
+}

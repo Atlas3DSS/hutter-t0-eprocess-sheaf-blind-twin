@@ -56,6 +56,27 @@ Rather than assuming our last-best Hutter setup (`Stage 3D-2`: `148.82 MB` proje
 - **Arm 1 (Titrated White Dither, Philox 3-Seed Check):** Multi-seed verification killed single-seed PTQ cliff dips (`8-gon` `sigma=0.020`: mean `4.22980 bpb`, `+0.043` worse, `seeds=[4.12362, 4.29440, 4.27139]`; `6-gon` `sigma=0.020`: mean `4.31856 bpb`, `+0.135` worse, `seeds=[4.17835, 4.47490, 4.30244]`). Static PTQ noise exhibits `±0.17 bpb` cliff jitter rather than a repeatable phase-change knee.
 - **Arm 2A (1D Adjacent-Pair Seam Diffusion) & Arm 2B (2D-Vector Hessian Untouched-Column Diffusion):** 1D diffusion hurt almost every sweep point (`+0.013..+0.754 bpb`); 2D Hessian untouched-column diffusion (FP64 Cholesky with adaptive ridge) yielded at most `-0.00943 bpb` on `6-gon` (`beta=+0.75`) and was flat-to-negative on `8-gon` (`+0.0015..+0.0162 bpb`), leaving `+1.72 bpb` static PTQ damage untouched compared to `+0.0088 bpb` under QAT/STE motion.
 
+### 4. `W10-3B` In-Motion Vibrating-Sieve QAT & VL N-Gram 6-Face Cube-Map Drop Tank (`Blackwell PRO 6000`, `463.7s`)
+
+- **Part A (In-Motion QAT/STE White-Noise Dither, 3 Seeds):** Adding isotropic weight-snap white noise inside QAT/STE motion lowered weight L2 MSE (`0.006140 -> 0.006126`) yet **hurt unseen cross-entropy KL on all 9/9 seeds** (`kmeans64` det `1.91306` vs const `0.015` `1.92060` `+0.0075`, cosine `0.025` `1.91975` `+0.0067`; `6-gon` det `1.91588` vs cosine `1.92056`), confirming `MSE != KL` even inside QAT/STE motion.
+- **Part B (External VL 3-Gram $\to$ Dense `6×8×8` Cube-Map Drop Tank + UV Seam Titration + Dual-Polarity Collar Bolts):**
+  - Attaching a `1,536 B` `6×8×8` Cube Map (`135` active texels, `0.052 µs/hit`, `28.55%` VL hit rate over `665,600` strictly unseen tokens `95M..97M`) dropped the lean `3.000 bpw` fuselage from `1.91286 bpb` to **`1.89950 bpb` (`-0.01336 bpb`)** — recovering `90%` of the remaining quantization gap vs BF16 (`1.89813 bpb`), with **exact O(1) jettison** back to `1.91286 bpb` (`jettison_exact_zero_drag: true`).
+  - Sub-texel UV seam titration (`sigma_uv = 0.15`) beat hard nearest-texel snap on `3/3` seeds (`1.89944` `[1.89944, 1.89942, 1.89946]` vs `1.89950`, `-0.00006 bpb`).
+  - **Win-Close Collar Bolt** (`tot >= 12 & purity >= 0.90`) fired `35,805` times at **`96.936%` empirical precision (`3.064%` false-win rate)**; hard-threshold Fail-Close clipping moderate-support hits (`tot < 6 | purity < 0.65`) sacrificed half the cube-map gain (`-0.00650` vs `-0.01342 bpb`), proving Fail-Close belongs strictly on hard invariant breaches rather than overriding calibrated cube-map texels.
+
+### 5. `P6 v2` Multi-Architecture Cold-HBM `3.000 bpw` CUDA Kernel (`1,082 MB` Ring > Blackwell `96 MB` L2)
+
+Real cold-HBM multi-layer ring (`12 × (4096 × 11008)` = `1,082.13 MB` FP16 vs `219.81 MB` packed `3.000 bpw` + FP16 group-64 scales = **`4.92×` VRAM weight reduction**, `0.000e+00` dequant error, `<= 4.0e-4` fused GEMV rel-L2 error) via [scripts/chemistry_3bpw_lut_gemm_hbm_v2.cu](scripts/chemistry_3bpw_lut_gemm_hbm_v2.cu):
+
+| GPU Architecture | `M=1` cuBLAS FP16 | **`M=1` `3.000 bpw half2-SHMEM` GEMV** | **`M=4` `3.000 bpw`** | **`M=16` Layer Drop-Tank TC** | **`M=2048` Prefill Drop-Tank TC (`0.0` err)** |
+|---|---:|---:|---:|---:|---:|
+| **RTX 4090 (`SM89`)** | `0.0978 ms` (`922 GB/s`) | **`0.0485 ms` (`2.017×` faster)** | **`0.0657 ms` (`1.564×`)** | `0.583×` | **`1.2339 ms` (`0.905×`)** |
+| **Blackwell PRO 6000 (`SM120`)** | `0.0581 ms` (`1,552 GB/s`) | **`0.0303 ms` (`1.918×` faster)** | **`0.0428 ms` (`1.329×`)** | **`1.012×` (L2-hot tank!)** | **`0.5205 ms` (`0.929×`)** |
+| **RTX 3090 (`SM86`)** | `0.1212 ms` (`744 GB/s`) | **`0.0880 ms` (`1.377×` faster)** | `0.826×` | `0.478×` | **`2.7163 ms` (`0.929×`)** |
+| **Tesla V100 (`SM70`)** | `0.1371 ms` (`658 GB/s`) | **`0.1028 ms` (`1.334×` faster)** | `0.804×` | `0.486×` | **`2.3304 ms` (`0.932×`)** |
+
+- On Blackwell (`96 MB` L2), a single reusable `90.2 MB` FP16 Layer Drop-Tank stays L2-resident and beats cold-HBM cuBLAS FP16 even via Tensor Cores at `M=1` (`1.044×`), `M=4` (`1.040×`), and `M=16` (`1.012×`) with `0.0` error.
+
 ## Repository Map
 
 - [prereg/PRIORS_T0.json](prereg/PRIORS_T0.json) — Locked `50/50` `t == 0` priors and verified baseline stats.
@@ -63,8 +84,8 @@ Rather than assuming our last-best Hutter setup (`Stage 3D-2`: `148.82 MB` proje
 - [prereg/MTD_FALLOUT_4BIT_BOARD.md](prereg/MTD_FALLOUT_4BIT_BOARD.md) — Public synthesis of the blind 2×2 symmetric audit (`24` nogoods, `20` tensions, `16` missing 1-bit observables; zero conclusions).
 - [prereg/Z5_PENTAGON_PENTAGRAM_INTERFEROMETER_FRINGES.md](prereg/Z5_PENTAGON_PENTAGRAM_INTERFEROMETER_FRINGES.md) — 5-round alternating-polarity `Z_5` Pentagon $\leftrightarrow$ Pentagram Dicke interferometer fringe table (`20/20` blind cells).
 - [prereg/PREREG_HUTTER_T0_BLIND_EXP.json](prereg/PREREG_HUTTER_T0_BLIND_EXP.json) — Locked Stage-0 strictly blind experimental protocol.
-- [evidence/exp12_w10_2_gpu_tracks_a1_b_c_20261221.json](evidence/exp12_w10_2_gpu_tracks_a1_b_c_20261221.json), [evidence/exp12_w10_2_cpu_track_a2_20261221.json](evidence/exp12_w10_2_cpu_track_a2_20261221.json), [evidence/exp12_w10_3_8gon_qat_ste_enwik8_20261221.json](evidence/exp12_w10_3_8gon_qat_ste_enwik8_20261221.json), [evidence/exp12_w10_4_titrated_dither_and_seam_diffusion_20261221.json](evidence/exp12_w10_4_titrated_dither_and_seam_diffusion_20261221.json) — Live measured `W10-2`, `W10-3`, and `W10-4 v2` GPU/CPU JSON evidence.
-- [scripts/hutter_t0_blind_mixer_and_distant_copy_pilot.py](scripts/hutter_t0_blind_mixer_and_distant_copy_pilot.py), [scripts/chemistry_eprocess_sheaf_poppers.py](scripts/chemistry_eprocess_sheaf_poppers.py), [scripts/chemistry_z5_interferometer_brine_ratchet.py](scripts/chemistry_z5_interferometer_brine_ratchet.py) — Verified causal mixers, anytime e-process poppers, `Z_5` router, and `TelescopingSeedSpreaderCascade` + `Tap-the-Pool` implementation.
+- [evidence/](evidence/) — Live measured `W10-2`, `W10-3`, `W10-3B`, `W10-4 v2`, and 4-GPU `P6 v2` cold-HBM CUDA JSON evidence (`9` files).
+- [scripts/chemistry_3bpw_lut_gemm_hbm_v2.cu](scripts/chemistry_3bpw_lut_gemm_hbm_v2.cu), [scripts/hutter_t0_blind_mixer_and_distant_copy_pilot.py](scripts/hutter_t0_blind_mixer_and_distant_copy_pilot.py), [scripts/chemistry_eprocess_sheaf_poppers.py](scripts/chemistry_eprocess_sheaf_poppers.py), [scripts/chemistry_z5_interferometer_brine_ratchet.py](scripts/chemistry_z5_interferometer_brine_ratchet.py) — Verified CUDA `3.000 bpw` kernel, causal mixers, anytime e-process poppers, `Z_5` router, and `TelescopingSeedSpreaderCascade` + `Tap-the-Pool` implementation.
 - [tests/test_hutter_t0_blind_exp.py](tests/test_hutter_t0_blind_exp.py), [tests/test_chemistry_z5_interferometer_brine_ratchet.py](tests/test_chemistry_z5_interferometer_brine_ratchet.py), & [scripts/verify_hutter_repo.py](scripts/verify_hutter_repo.py) — Deterministic tests (`7/7` PASS) and repository integrity verifier.
 
 ## Verification
