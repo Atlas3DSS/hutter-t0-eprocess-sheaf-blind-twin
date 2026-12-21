@@ -1,0 +1,149 @@
+{
+  "experiment_id": "EXP12-W10-2-HUTTER-T0-BLIND-LADDER-BLACKWELL",
+  "tracks_requested": [
+    "a2"
+  ],
+  "gpu": "cpu",
+  "certifies_zero_unknowns": false,
+  "track_a2_distant_copy_and_4mixers_sha256": {
+    "no_distant": {
+      "static_mix": {
+        "mixer_mode": "static_mix",
+        "enable_distant": false,
+        "epoch_evict": 0,
+        "raw_bytes": 262144,
+        "s1_bytes": 151435,
+        "s1_bpb": 4.62143,
+        "sha256_exact": true,
+        "orig_sha256": "12753bce96345a39",
+        "dec_sha256": "12753bce96345a39"
+      },
+      "online_ema": {
+        "mixer_mode": "online_ema",
+        "enable_distant": false,
+        "epoch_evict": 0,
+        "raw_bytes": 262144,
+        "s1_bytes": 128164,
+        "s1_bpb": 3.91125,
+        "sha256_exact": true,
+        "orig_sha256": "12753bce96345a39",
+        "dec_sha256": "12753bce96345a39"
+      },
+      "online_logistic": {
+        "mixer_mode": "online_logistic",
+        "enable_distant": false,
+        "epoch_evict": 0,
+        "raw_bytes": 262144,
+        "s1_bytes": 151436,
+        "s1_bpb": 4.62146,
+        "sha256_exact": true,
+        "orig_sha256": "12753bce96345a39",
+        "dec_sha256": "12753bce96345a39"
+      },
+      "ville_eprocess": {
+        "mixer_mode": "ville_eprocess",
+        "enable_distant": false,
+        "epoch_evict": 0,
+        "raw_bytes": 262144,
+        "s1_bytes": 125412,
+        "s1_bpb": 3.82727,
+        "sha256_exact": true,
+        "orig_sha256": "12753bce96345a39",
+        "dec_sha256": "12753bce96345a39"
+      }
+    },
+    "epoch_evict_16k": {
+      "static_mix": {
+        "mixer_mode": "static_mix",
+        "enable_distant": true,
+        "epoch_evict": 16384,
+        "raw_bytes": 262144,
+        "s1_bytes": 135160,
+        "s1_bpb": 4.12476,
+        "sha256_exact": true,
+        "orig_sha256": "12753bce96345a39",
+        "dec_sha256": "12753bce96345a39"
+      },
+      "online_ema": {
+        "mixer_mode": "online_ema",
+        "enable_distant": true,
+        "epoch_evict": 16384,
+        "raw_bytes": 262144,
+        "s1_bytes": 122263,
+        "s1_bpb": 3.73117,
+        "sha256_exact": true,
+        "orig_sha256": "12753bce96345a39",
+        "dec_sha256": "12753bce96345a39"
+      },
+      "online_logistic": {
+        "mixer_mode": "online_logistic",
+        "enable_distant": true,
+        "epoch_evict": 16384,
+        "raw_bytes": 262144,
+        "s1_bytes": 135160,
+        "s1_bpb": 4.12476,
+        "sha256_exact": true,
+        "orig_sha256": "12753bce96345a39",
+        "dec_sha256": "12753bce96345a39"
+      },
+      "ville_eprocess": {
+        "mixer_mode": "ville_eprocess",
+        "enable_distant": true,
+        "epoch_evict": 16384,
+        "raw_bytes": 262144,
+        "s1_bytes": 119215,
+        "s1_bpb": 3.63815,
+        "sha256_exact": true,
+        "orig_sha256": "12753bce96345a39",
+        "dec_sha256": "12753bce96345a39"
+      }
+    },
+    "persistent_distant": {
+      "static_mix": {
+        "mixer_mode": "static_mix",
+        "enable_distant": true,
+        "epoch_evict": 0,
+        "raw_bytes": 262144,
+        "s1_bytes": 123079,
+        "s1_bpb": 3.75607,
+        "sha256_exact": true,
+        "orig_sha256": "12753bce96345a39",
+        "dec_sha256": "12753bce96345a39"
+      },
+      "online_ema": {
+        "mixer_mode": "online_ema",
+        "enable_distant": true,
+        "epoch_evict": 0,
+        "raw_bytes": 262144,
+        "s1_bytes": 116650,
+        "s1_bpb": 3.55988,
+        "sha256_exact": true,
+        "orig_sha256": "12753bce96345a39",
+        "dec_sha256": "12753bce96345a39"
+      },
+      "online_logistic": {
+        "mixer_mode": "online_logistic",
+        "enable_distant": true,
+        "epoch_evict": 0,
+        "raw_bytes": 262144,
+        "s1_bytes": 123072,
+        "s1_bpb": 3.75586,
+        "sha256_exact": true,
+        "orig_sha256": "12753bce96345a39",
+        "dec_sha256": "12753bce96345a39"
+      },
+      "ville_eprocess": {
+        "mixer_mode": "ville_eprocess",
+        "enable_distant": true,
+        "epoch_evict": 0,
+        "raw_bytes": 262144,
+        "s1_bytes": 113538,
+        "s1_bpb": 3.4649,
+        "sha256_exact": true,
+        "orig_sha256": "12753bce96345a39",
+        "dec_sha256": "12753bce96345a39"
+      }
+    }
+  },
+  "elapsed_s": 887.54
+}

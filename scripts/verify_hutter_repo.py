@@ -13,14 +13,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-FORBIDDEN_LEAKS = [
-    r"/home/orwel",
-    r"atlas-mtd2x2",
-    r"atlas-mirror-twin-darkly",
-    r"exp3h",
-    r"EXPERIMENT_3H",
-    r"slp-auslan-voice",
-]
+# Generic local-path guard + SHA-256 digests of forbidden internal identifiers
+# (avoids embedding plaintext private codenames inside public verifier scripts).
+FORBIDDEN_PATH_RE = re.compile(r"/home/[A-Za-z0-9_.-]+/")
+FORBIDDEN_TOKEN_SHA256 = {
+    "7a36bf07519a231935185e0827c1641117d1c7f0d41bf87e617509412d2ac1ee",
+    "2c7a92cb7e394033f87f2e2367e787e997111ac5c2cbf8fd6fb1531f92e1be53",
+    "43c46b916752862339fe327bcea970271a9e3270d10a3dcb02f479c407bab1d1",
+    "25fcc7018bc44681e7e339a8a37fdd6c51d40c24a7745bf52b2afb63f391afe8",
+    "6761bca9dc5f33039ad51ec949d1f3d96f5b07902eec1a977eab6ca512f40200",
+}
+TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{4,}")
 
 
 def sha256_file(p: Path) -> str:
@@ -66,9 +69,11 @@ def main() -> int:
         rel = p.relative_to(ROOT).as_posix()
         txt = p.read_text(encoding="utf-8")
         if rel != "scripts/verify_hutter_repo.py":
-            for pat in FORBIDDEN_LEAKS:
-                if re.search(pat, txt):
-                    errors.append(f"FORBIDDEN_LEAK ({pat}) in {rel}")
+            if FORBIDDEN_PATH_RE.search(txt):
+                errors.append(f"FORBIDDEN_LOCAL_PATH in {rel}")
+            for tok in set(TOKEN_RE.findall(txt)):
+                if hashlib.sha256(tok.lower().encode("utf-8")).hexdigest() in FORBIDDEN_TOKEN_SHA256:
+                    errors.append(f"FORBIDDEN_INTERNAL_TOKEN in {rel}")
 
     res = subprocess.run(
         [sys.executable, "-B", "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-p", "test_*.py"],

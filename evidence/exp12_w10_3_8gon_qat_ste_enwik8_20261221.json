@@ -1,0 +1,83 @@
+{
+  "experiment_id": "EXP12-W10-3-8GON-QAT-STE-ENWIK8",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "steps": 1200,
+  "qat_start_step": 200,
+  "bpe_s2_bytes": 63192,
+  "certifies_zero_unknowns": false,
+  "arms": {
+    "bf16_control": {
+      "train_final_loss": 3.83949,
+      "weight_l2_mse": 0.0,
+      "s2_weights_xz_bytes": 20472652,
+      "extra_centroid_s2_bytes": 0,
+      "unseen_static_95m_97m_bpb": 1.89813,
+      "unseen_online_90m_92m_b4": {
+        "B": 4,
+        "raw_bytes": 2000000,
+        "online_s1_bytes": 451818,
+        "online_s1_bpb": 1.80727,
+        "online_nn_bpb": 1.91964,
+        "elapsed_s": 23.1
+      },
+      "proj_1gb_static_s1_plus_s2_bytes": 257802094,
+      "proj_1gb_online_s1_plus_s2_bytes": 246444594,
+      "arm_elapsed_s": 59.89
+    },
+    "6gon_uniform_weyl_a2_qat": {
+      "train_final_loss": 3.88285,
+      "weight_l2_mse": 0.007108,
+      "s2_weights_xz_bytes": 5704844,
+      "extra_centroid_s2_bytes": 0,
+      "unseen_static_95m_97m_bpb": 1.91373,
+      "unseen_online_90m_92m_b4": {
+        "B": 4,
+        "raw_bytes": 2000000,
+        "online_s1_bytes": 454488,
+        "online_s1_bpb": 1.81795,
+        "online_nn_bpb": 1.93223,
+        "elapsed_s": 24.02
+      },
+      "proj_1gb_static_s1_plus_s2_bytes": 244984286,
+      "proj_1gb_online_s1_plus_s2_bytes": 233011786,
+      "arm_elapsed_s": 68.62
+    },
+    "8gon_matched_shells_qat": {
+      "train_final_loss": 3.89012,
+      "weight_l2_mse": 0.00643665,
+      "s2_weights_xz_bytes": 5828748,
+      "extra_centroid_s2_bytes": 0,
+      "unseen_static_95m_97m_bpb": 1.91649,
+      "unseen_online_90m_92m_b4": {
+        "B": 4,
+        "raw_bytes": 2000000,
+        "online_s1_bytes": 454825,
+        "online_s1_bpb": 1.8193,
+        "online_nn_bpb": 1.934,
+        "elapsed_s": 22.59
+      },
+      "proj_1gb_static_s1_plus_s2_bytes": 245453190,
+      "proj_1gb_online_s1_plus_s2_bytes": 233304440,
+      "arm_elapsed_s": 67.15
+    },
+    "kmeans64_s2_accounted_qat": {
+      "train_final_loss": 3.8764,
+      "weight_l2_mse": 0.0062646,
+      "s2_weights_xz_bytes": 5829300,
+      "extra_centroid_s2_bytes": 512,
+      "unseen_static_95m_97m_bpb": 1.9132,
+      "unseen_online_90m_92m_b4": {
+        "B": 4,
+        "raw_bytes": 2000000,
+        "online_s1_bytes": 454014,
+        "online_s1_bpb": 1.81606,
+        "online_nn_bpb": 1.93019,
+        "elapsed_s": 22.54
+      },
+      "proj_1gb_static_s1_plus_s2_bytes": 245042492,
+      "proj_1gb_online_s1_plus_s2_bytes": 232899992,
+      "arm_elapsed_s": 67.18
+    }
+  },
+  "elapsed_s": 299.32
+}
