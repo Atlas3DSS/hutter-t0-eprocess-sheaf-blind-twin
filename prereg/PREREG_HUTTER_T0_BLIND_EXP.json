@@ -1,0 +1,35 @@
+{
+  "schema_version": "hutter_t0_blind_exp_prereg_v1.0",
+  "experiment_id": "HUTTER-T0-BLIND-SYMMETRIC-TWIN-LADDER-01",
+  "created_utc": "2026-12-21T20:35:00Z",
+  "certifies_zero_unknowns": false,
+  "strict_blind_rules": {
+    "unseen_eval_split": "Strictly unseen holdout byte slices of enwik8 (bytes 90,000,000..100,000,000 sealed blind for Track A/B/C/D final scoring; dev tuning strictly on disjoint prefix <= 80,000,000)",
+    "strict_causality": "Every predictor, mixer stake, Fisher-Blackwell threshold, and copy-pointer index MUST be strictly F_{t-1}-measurable (computed solely from bytes 0..t-1)",
+    "bit_exact_decode_gate": "Every candidate arm MUST execute a standalone decoder pass reconstructing the exact input bytes with identical SHA-256 digest; any 1-byte mismatch is an automatic FAIL",
+    "honest_s2_accounting": "Every weight, codebook, knee vector, tokenizer, and binary byte is counted inside S2; zero hidden side information"
+  },
+  "tracks": {
+    "Track_A_4Edge_Monotonic_Descent_Chain": {
+      "nodes": [
+        "T0: Stage3D2 baseline (flat-BPE TXL, mem=1536, B=16, Direct-RC)",
+        "T1: Serial batch-lag sweep (B=16 -> B=4 -> B=1, identical token order, init, online_lr=1e-4)",
+        "T2: Add persistent causal distant copy pointer (>1536 tokens, full-prefix hash index with no epoch rollover erasure; charge escape+distance+length+miss+S2 honestly)",
+        "T3: Head-to-head causal mixer replacement on IDENTICAL T2 expert forecasts: (a) Unchanged Direct-RC, (b) Predictable Ville E-Process convex mixture, (c) Online Logistic mixer, (d) Online EMA mixer"
+      ],
+      "pass_gate_1bit": "Strict monotonic decrease T0 > T1 > T2 > T3 with bit-exact SHA-256 decode within Hutter RAM/wall-clock caps AND projected enwik9 S1+S2 <= 115,488,372 B (1=W+ survives, 0=W- ceiling confirmed)"
+    },
+    "Track_B_PPT_Quintile5_Decay_Test": {
+      "design": "Paired 33.3M Zero-S2 online TXL (no XML peel) with unfrozen 0-byte PPT vs Random Init across 5 quintiles (0-20, 20-40, 40-60, 60-80, 80-100 MB).",
+      "pass_gate_1bit": "Final quintile Q5 (80-100 MB) incremental delta (Random - PPT) >= 0.020 bpb (1=PPT durable, 0=PPT transient erasure confirmed)"
+    },
+    "Track_C_Radial_Shell_KL_vs_MSE_Gate": {
+      "design": "Paired 3.000 bpw QAT on real TXL: flat 6-gon Weyl-A2 vs 0-byte analytic 8-gon matched shells vs S2-accounted K-Means64.",
+      "pass_gate_1bit": "End-to-end unseen S1_flat - S1_radial > S2_radial - S2_flat by >= 0.010 bpb with exact SHA-256 decode (1=radial QAT transfers to KL, 0=MSE-vs-KL decoupling nogood)"
+    },
+    "Track_D_Byte_vs_BPE_Accounting_Gate": {
+      "design": "Paired Byte (V=256) vs Flat-BPE (V=16384) online causal TXL at matched raw byte history and update boundaries, charging full embedding/head/tokenizer S2.",
+      "pass_gate_1bit": "S1_byte - S1_BPE < S2_BPE - S2_byte with valid decode within caps (1=byte alphabet beats BPE, 0=BPE holds)"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "hutter_t0_blind_twin_priors_v1.0",
+  "reset_timestamp_utc": "2026-12-21T20:28:00Z",
+  "epistemic_reset": "t == 0 (S=0: assume nothing; evaluate BOTH polarities symmetrically without privileging prior greedy momentum)",
+  "certifies_zero_unknowns": false,
+  "hutter_prize_bounds": {
+    "corpus": "enwik9 (1,000,000,000 bytes lossless UTF-8 Wikipedia XML)",
+    "total_size_formula": "S1 (compressed bitstream) + S2 (complete standalone decompressor binary + tokenizer + model weights + dictionaries; zero external data)",
+    "current_record_bytes": 100424672,
+    "current_record_bpb": 0.8034,
+    "plus15pct_target_bytes": 115488372,
+    "plus15pct_target_bpb": 0.9239
+  },
+  "last_best_baselines_pinned_at_t0": {
+    "stage3d2_arm_a_pretrained_weyl_qat": {
+      "architecture": "45.76M flat-BPE TXL (V=16384, d=512, 12L, d_ff=1344, mem=1536, B=16, online_lr=1e-4, C++20 Direct-RC, 3-bpw flat Weyl-A2 QAT)",
+      "s2_total_bytes": 18177344,
+      "unseen_100mb_s1_bytes": 13064515,
+      "unseen_100mb_s1_bpb": 1.04516,
+      "projected_enwik9_bytes": 148822344,
+      "projected_enwik9_bpb": 1.19058,
+      "blind_64kb_decode_sha256_exact": true,
+      "honest_flops": ["quotient-v3 lost to flat-bpe (148.92 MB vs 148.82 MB)", "still +33.33 MB above 115.49 MB target"]
+    },
+    "stage3d2_arm_b_zero_s2_online": {
+      "architecture": "33.30M flat-BPE TXL (V=16384, mem=1536, B=16, C++20 Direct-RC, online from scratch)",
+      "s2_bytes": 185768,
+      "total_100mb_bytes": 21094538,
+      "total_100mb_bpb": 1.68756,
+      "final_20mb_inc_bpb": 1.34681,
+      "honest_flops": ["final-20MB bpb 1.3468 missed sub-1.15 gate", "quotient-v3 lost at 21.98 MB / 1.4515 bpb"]
+    },
+    "w9_4_joint_nonadditivity_bridge": {
+      "architecture": "9.98M TXL on 10 MB / 100 MB unseen enwik8 testing P1(XML peel) + P2(unfrozen 0-byte PPT) + P3(C++20 Direct-RC) + B=4 vs B=8",
+      "delta_p1_xml_peel_bpb": -0.00775,
+      "delta_p2_ppt_unfrozen_bpb": 0.16825,
+      "delta_p3_cpp_match_rc_bpb": 0.43418,
+      "joint_additivity_retention": 0.9668,
+      "extra_b4_vs_b8_bpb": 0.03767,
+      "full_100mb_total_bytes": 23274821,
+      "full_100mb_bpb": 1.86199,
+      "honest_flops": ["P1 XML peel HURT BPE (-0.00775 bpb) despite 6.65 MB exact peel", "9.98M full 100 MB lost by +2.18 MB vs Stage3D2 33.3M"]
+    }
+  },
+  "new_primitives_entering_at_t0": {
+    "w10_1_radial_shell_3bpw_discovery": {
+      "gpu_verified_layers": 13,
+      "sanity_control_uniform_2d_winner": "6gon_uniform_weyl_a2 (0.009079, outer_rim=0/8)",
+      "killed_hypothesis": "7gon_hyperbolic_w96 FALSIFIED (+62% to +100% worse than flat 6-gon on 13/13 real layers)",
+      "winning_0byte_upgrade": "8gon_matched_shells (49/64 pts in r<=0.58) beat flat 6-gon on 13/13 real layers (-8.3% to -15.2% MSE for 0 extra bytes); zero-shot Whisper-L0 K-Means64 reached -30.0% and transferred across modalities to 4/4 Flux2-VAE layers (-10% to -14%)",
+      "empirical_outer_rim_peeloff": "Unique outer sparse rim shell counts across real layers = [2, 3, 4] out of 8 (growing monotonically L0/L3=2 -> L6/L9=3 -> L11/weights=4 vs 0/8 uniform), falsifying hardcoded constant 2"
+    },
+    "anytime_eprocess_sheaf_poppers": {
+      "classical_anchors": ["Ville (1939)", "Wald (1945)", "Shafer (2021)", "Ramdas et al. (2023)", "Fisher (1922) / Rao (1945) / Blackwell (1947)", "Chernozhukov et al. (2018)", "Curry (2014)", "Moskewicz et al. (2001)"],
+      "cpu_pvft_status": "7/7 PASS (adversarial peeking <= alpha vs naive p > 25%; non-predictable cheat breaks Ville; arbitrary-dependence convex mix <= alpha vs naive product > 15%; uint64 thermometer separates 51/49 from strong signal; Fisher-Blackwell gate stays closed at I=0; empirical outer-rim knee adapts across 1/2/3 + epoch-drift cache invalidation; M43 derivative Plank blindness on needle cliff logged honestly)"
+    }
+  },
+  "symmetric_t0_prior_allocation": {
+    "P_W_plus_greedy_extension_breaks_115mb": 0.5,
+    "P_W_minus_greedy_twin_saturates_needs_orthogonal_arch": 0.5,
+    "note": "Exact 50/50 S=0 reset at t=0: BOTH polarities are audited blind before committing GPU compute."
+  }
+}
