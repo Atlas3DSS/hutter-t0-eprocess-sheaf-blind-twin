@@ -1,0 +1,61 @@
+{
+  "experiment_id": "EXP12-W10-7-STAGE-ALPHA2-BIDIR-COLLAR-OPCODES-AND-M43-VILLE-HEAD",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "steps": 1200,
+  "qat_start_step": 250,
+  "bpe_s2_bytes": 63192,
+  "certifies_zero_unknowns": false,
+  "arms": {
+    "baseline_8L_1pass_3bpw": {
+      "n_params": 17319296,
+      "n_physical_layers": 8,
+      "train_final_loss": 3.74158,
+      "weight_l2_mse": 0.00599172,
+      "s2_weights_xz_bytes": 6596644,
+      "unseen_static_95m_97m_pass_bpb": 1.85601,
+      "stage_alpha2_bidir_isa_and_m43": null,
+      "arm_elapsed_s": 80.16
+    },
+    "baseline_12L_1pass_3bpw": {
+      "n_params": 22833024,
+      "n_physical_layers": 12,
+      "train_final_loss": 3.68857,
+      "weight_l2_mse": 0.00455115,
+      "s2_weights_xz_bytes": 8724860,
+      "unseen_static_95m_97m_pass_bpb": 1.83328,
+      "stage_alpha2_bidir_isa_and_m43": null,
+      "arm_elapsed_s": 107.93
+    },
+    "bidir_opcode_isa_8L_3bpw": {
+      "n_params": 17334656,
+      "n_physical_layers": 8,
+      "train_final_loss": 3.74194,
+      "weight_l2_mse": 0.00599259,
+      "s2_weights_xz_bytes": 6622192,
+      "unseen_static_95m_97m_pass_bpb": 1.84587,
+      "stage_alpha2_bidir_isa_and_m43": {
+        "toggle_off_max_abs_diff": 0.0,
+        "pass1_invariance_diff": 0.0,
+        "toggle_off_exact_zero_parity": true,
+        "bpb_0x0_pass_8L": 1.84587,
+        "bpb_0x1_skip_ffn_only": 1.84996,
+        "bpb_0x3_0x4_imply_all": 1.84299,
+        "bpb_bidirectional_zero_sum": 1.84591,
+        "bpb_bidir_plus_cubemap": 1.82268,
+        "bpb_stage_a2_bidir_cm_m43_ville": 1.69041,
+        "skip_ffn_token_pct": 8.41,
+        "imply_loop_subset_token_pct": 67.71,
+        "relative_flops_vs_8L_baseline": 1.2259,
+        "m43_distant_copy_hits": 175480,
+        "m43_distant_copy_precision": 0.78927,
+        "final_ville_weight": 0.2961,
+        "gpu_ms": 6858.49,
+        "cpu_picker_ms": 2747.18,
+        "gpu_bubble_wait_ms": 0.78,
+        "async_overlap_pct": 99.97
+      },
+      "arm_elapsed_s": 211.58
+    }
+  },
+  "elapsed_s": 438.66
+}
