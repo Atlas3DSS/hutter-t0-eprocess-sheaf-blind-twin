@@ -1,0 +1,76 @@
+{
+  "schema": "exp12_w10_11_hutter_flagship_52m/v1",
+  "mode": "flagship_52m",
+  "created_utc": "2026-12-22T02:36:43Z",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "xml_bijection_sha256_exact": true,
+  "xml_peel_ratio": 0.9471,
+  "tok_per_byte": 0.2893,
+  "bpe_plus_xml_s2_bytes": 132540,
+  "train_s": 299.49,
+  "toggle_off_diff": 0.0,
+  "s2": {
+    "n_molted_params": 52482176,
+    "n_quant_params": 52428800,
+    "eff_bpw_rans": 2.7794,
+    "s2_molted_lzma_bytes": 20245032,
+    "s2_molted_rans_bytes": 19698672,
+    "s2_double_rent_lzma_bytes": 40490064,
+    "s2_double_rent_rans_bytes": 39397344
+  },
+  "ancestor_tower": {
+    "bpb": {
+      "static_0_prime": 1.39392,
+      "m1_fastweight_only": 1.38255,
+      "m2_ppm_star_kt_with_0_prime": 1.37011,
+      "mix_fixed_g015": 1.34489,
+      "mix_linear_w_ville_5g": 1.35543,
+      "mix_herbster_warmuth_fixed_share": 1.3538,
+      "mix_mahoney_logodds_ville_4monad": 1.36183,
+      "mix_recursive_m4_tower": 1.36183
+    },
+    "ppm_star_hits": 387592,
+    "ppm_star_precision_pct": 45.63,
+    "ppm_star_per_order_precision": {
+      "12": {
+        "hits": 68205,
+        "prec_pct": 90.01
+      },
+      "8": {
+        "hits": 19484,
+        "prec_pct": 78.77
+      },
+      "6": {
+        "hits": 20257,
+        "prec_pct": 66.34
+      },
+      "4": {
+        "hits": 53508,
+        "prec_pct": 49.26
+      },
+      "3": {
+        "hits": 70966,
+        "prec_pct": 32.49
+      },
+      "2": {
+        "hits": 155172,
+        "prec_pct": 24.02
+      }
+    },
+    "final_fixed_share_weights": [
+      0.2877,
+      0.7098,
+      0.0005,
+      0.0021
+    ],
+    "ville_nogood_trips": 264219
+  },
+  "projected_MB": {
+    "proj_1gb_1x_rans_MB": 189.06,
+    "proj_1gb_2x_rans_MB": 208.89,
+    "proj_1gb_1x_lzma_MB": 189.6,
+    "proj_100mb_1x_rans_MB": 36.75
+  },
+  "elapsed_s": 382.49,
+  "certifies_zero_unknowns": false
+}

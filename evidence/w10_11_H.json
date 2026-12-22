@@ -1,0 +1,114 @@
+{
+  "schema": "exp12_w10_11_arm_H/v1",
+  "arm": "H",
+  "created_utc": "2026-12-22T02:28:43Z",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "certifies_zero_unknowns": false,
+  "real_llm_ancestor_streaming": {
+    "DeepHermes-3-Llama-3-3B-Preview": {
+      "n_tokens": 63909,
+      "raw_bytes": 250000,
+      "tok_per_byte": 0.2556,
+      "tower": {
+        "bpb": {
+          "static_0_prime": 0.76917,
+          "m1_fastweight_only": 0.76152,
+          "m2_ppm_star_kt_with_0_prime": 0.79221,
+          "mix_fixed_g015": 0.76074,
+          "mix_linear_w_ville_5g": 0.75313,
+          "mix_herbster_warmuth_fixed_share": 0.75465,
+          "mix_mahoney_logodds_ville_4monad": 0.76163,
+          "mix_recursive_m4_tower": 0.76163
+        },
+        "ppm_star_hits": 31051,
+        "ppm_star_precision_pct": 44.31,
+        "ppm_star_per_order_precision": {
+          "12": {
+            "hits": 2143,
+            "prec_pct": 80.03
+          },
+          "8": {
+            "hits": 2202,
+            "prec_pct": 76.16
+          },
+          "6": {
+            "hits": 2208,
+            "prec_pct": 70.34
+          },
+          "4": {
+            "hits": 4747,
+            "prec_pct": 54.41
+          },
+          "3": {
+            "hits": 5838,
+            "prec_pct": 41.23
+          },
+          "2": {
+            "hits": 13913,
+            "prec_pct": 27.49
+          }
+        },
+        "final_fixed_share_weights": [
+          0.3568,
+          0.6397,
+          0.0015,
+          0.002
+        ],
+        "ville_nogood_trips": 31025
+      }
+    },
+    "Qwen3.5-4B": {
+      "n_tokens": 67759,
+      "raw_bytes": 250000,
+      "tok_per_byte": 0.271,
+      "tower": {
+        "bpb": {
+          "static_0_prime": 0.74531,
+          "m1_fastweight_only": 0.73916,
+          "m2_ppm_star_kt_with_0_prime": 0.77541,
+          "mix_fixed_g015": 0.74167,
+          "mix_linear_w_ville_5g": 0.73231,
+          "mix_herbster_warmuth_fixed_share": 0.73295,
+          "mix_mahoney_logodds_ville_4monad": 0.73924,
+          "mix_recursive_m4_tower": 0.73924
+        },
+        "ppm_star_hits": 36536,
+        "ppm_star_precision_pct": 45.76,
+        "ppm_star_per_order_precision": {
+          "12": {
+            "hits": 3567,
+            "prec_pct": 78.22
+          },
+          "8": {
+            "hits": 2671,
+            "prec_pct": 82.14
+          },
+          "6": {
+            "hits": 2556,
+            "prec_pct": 65.81
+          },
+          "4": {
+            "hits": 5904,
+            "prec_pct": 53.83
+          },
+          "3": {
+            "hits": 6939,
+            "prec_pct": 39.17
+          },
+          "2": {
+            "hits": 14899,
+            "prec_pct": 27.89
+          }
+        },
+        "final_fixed_share_weights": [
+          0.2175,
+          0.78,
+          0.0005,
+          0.0019
+        ],
+        "ville_nogood_trips": 36505
+      }
+    }
+  },
+  "elapsed_s": 143.0
+}
