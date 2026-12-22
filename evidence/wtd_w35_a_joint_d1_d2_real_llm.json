@@ -1,0 +1,63 @@
+{
+  "schema": "wtd_wave35_a_joint_d1_d2_real_llm/v1",
+  "seam": "D1_PREFILL__VS__D2_INITIALIZATION",
+  "created_utc": "2026-12-22T00:44:35Z",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "model": "/mnt/nvme/models/Qwen3.5-4B",
+  "arms": {
+    "fp16_weights__fp16_kv": {
+      "policy": "fp16_oracle",
+      "needle_exact_recall_pct": 83.33,
+      "needle_exact_hits": "10/12",
+      "needle_digit_acc_pct": 87.5,
+      "mean_query_kl_vs_fp16": 0.0,
+      "max_query_kl_vs_fp16": 0.0,
+      "first_token_top1_agree_pct": 100.0,
+      "effective_kv_bits_per_elem": 16.0,
+      "kv_compression_ratio_vs_fp16": 1.0,
+      "elapsed_s": 21.39,
+      "enwik8_ppl": 6.7889
+    },
+    "fp16_weights__kvarn3_kv": {
+      "policy": "int3_kvarn_2026_variance_norm",
+      "needle_exact_recall_pct": 83.33,
+      "needle_exact_hits": "10/12",
+      "needle_digit_acc_pct": 87.5,
+      "mean_query_kl_vs_fp16": 0.018243,
+      "max_query_kl_vs_fp16": 0.096393,
+      "first_token_top1_agree_pct": 100.0,
+      "effective_kv_bits_per_elem": 3.535,
+      "kv_compression_ratio_vs_fp16": 4.527,
+      "elapsed_s": 20.68,
+      "enwik8_ppl": 6.7889
+    },
+    "wht64_8gon3_weights__fp16_kv": {
+      "policy": "fp16_oracle",
+      "needle_exact_recall_pct": 83.33,
+      "needle_exact_hits": "10/12",
+      "needle_digit_acc_pct": 83.33,
+      "mean_query_kl_vs_fp16": 0.0,
+      "max_query_kl_vs_fp16": 0.0,
+      "first_token_top1_agree_pct": 100.0,
+      "effective_kv_bits_per_elem": 16.0,
+      "kv_compression_ratio_vs_fp16": 1.0,
+      "elapsed_s": 20.55,
+      "enwik8_ppl": 8.9355
+    },
+    "wht64_8gon3_weights__kvarn3_kv": {
+      "policy": "int3_kvarn_2026_variance_norm",
+      "needle_exact_recall_pct": 83.33,
+      "needle_exact_hits": "10/12",
+      "needle_digit_acc_pct": 83.33,
+      "mean_query_kl_vs_fp16": 0.024645,
+      "max_query_kl_vs_fp16": 0.200458,
+      "first_token_top1_agree_pct": 100.0,
+      "effective_kv_bits_per_elem": 3.535,
+      "kv_compression_ratio_vs_fp16": 4.527,
+      "elapsed_s": 20.58,
+      "enwik8_ppl": 8.9355
+    }
+  },
+  "elapsed_s": 97.34,
+  "certifies_zero_unknowns": false
+}

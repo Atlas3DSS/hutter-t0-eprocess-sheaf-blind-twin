@@ -1,0 +1,88 @@
+{
+  "schema": "wtd_wave35_c_ttt_sleep_m43_orthogonal_stack/v1",
+  "seam": "D1_PREFILL__VS__D3_FAT_MIDDLE_CONSOLIDATION",
+  "created_utc": "2026-12-22T00:47:30Z",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "arms": {
+    "static_frozen": {
+      "overall_7mb_bpb": 1.88933,
+      "per_regime_bpb": {
+        "Q1": 1.90561,
+        "Q2": 1.93673,
+        "Q3": 1.86879,
+        "Q4": 1.85814,
+        "Q5": 1.91816,
+        "Q6": 1.87455,
+        "Q7": 1.86334
+      },
+      "elapsed_s": 4.95
+    },
+    "online_ttt_unbounded": {
+      "overall_7mb_bpb": 1.84419,
+      "per_regime_bpb": {
+        "Q1": 1.89877,
+        "Q2": 1.87864,
+        "Q3": 1.84953,
+        "Q4": 1.82812,
+        "Q5": 1.89237,
+        "Q6": 1.85569,
+        "Q7": 1.70623
+      },
+      "elapsed_s": 18.49
+    },
+    "episodic_sleep_1mb": {
+      "overall_7mb_bpb": 1.84494,
+      "per_regime_bpb": {
+        "Q1": 1.89859,
+        "Q2": 1.87971,
+        "Q3": 1.85012,
+        "Q4": 1.82944,
+        "Q5": 1.89272,
+        "Q6": 1.85552,
+        "Q7": 1.70849
+      },
+      "elapsed_s": 18.27
+    },
+    "m43_ville_only": {
+      "overall_7mb_bpb": 1.80174,
+      "per_regime_bpb": {
+        "Q1": 1.8504,
+        "Q2": 1.81442,
+        "Q3": 1.81849,
+        "Q4": 1.79933,
+        "Q5": 1.84238,
+        "Q6": 1.81214,
+        "Q7": 1.67503
+      },
+      "elapsed_s": 15.36
+    },
+    "online_ttt_plus_m43_ville": {
+      "overall_7mb_bpb": 1.78323,
+      "per_regime_bpb": {
+        "Q1": 1.84501,
+        "Q2": 1.80282,
+        "Q3": 1.80323,
+        "Q4": 1.77454,
+        "Q5": 1.8255,
+        "Q6": 1.79645,
+        "Q7": 1.63508
+      },
+      "elapsed_s": 29.44
+    },
+    "episodic_sleep_plus_m43_ville": {
+      "overall_7mb_bpb": 1.78365,
+      "per_regime_bpb": {
+        "Q1": 1.84481,
+        "Q2": 1.80376,
+        "Q3": 1.80343,
+        "Q4": 1.77573,
+        "Q5": 1.82534,
+        "Q6": 1.79642,
+        "Q7": 1.63607
+      },
+      "elapsed_s": 29.48
+    }
+  },
+  "elapsed_s": 269.2,
+  "certifies_zero_unknowns": false
+}
