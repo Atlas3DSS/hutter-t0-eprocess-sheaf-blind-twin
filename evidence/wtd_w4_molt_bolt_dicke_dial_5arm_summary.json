@@ -1,0 +1,108 @@
+{
+  "schema": "wtd_wave4_molt_bolt_dicke_dial_5arm_summary/v1",
+  "created_utc": "2026-12-22T01:26:51Z",
+  "gpu": "5x Tesla V100-PCIE-32GB (parallel)",
+  "arms": {
+    "baseline_8L": {
+      "k_base": 8,
+      "tap_after_layers": [],
+      "physical_blocks": 8,
+      "effective_layers_n_true": 8,
+      "n_params": 17319296,
+      "s2_xz_bytes": 6548088,
+      "weight_l2_mse": 0.0456875,
+      "bpb_n_false_toggle_off": 2.67296,
+      "bpb_n_true_all_taps": 2.67296,
+      "bolt_n_gain_bpb": 0.0,
+      "per_tap_residual_norm_ratio": [],
+      "toggle_off_max_abs_diff": 0.0,
+      "projected_1gb_MB": 340.67,
+      "elapsed_s": 92.52
+    },
+    "ceiling_12L": {
+      "k_base": 12,
+      "tap_after_layers": [],
+      "physical_blocks": 12,
+      "effective_layers_n_true": 12,
+      "n_params": 22833024,
+      "s2_xz_bytes": 8634116,
+      "weight_l2_mse": 0.03476413,
+      "bpb_n_false_toggle_off": 2.6731,
+      "bpb_n_true_all_taps": 2.6731,
+      "bolt_n_gain_bpb": 0.0,
+      "per_tap_residual_norm_ratio": [],
+      "toggle_off_max_abs_diff": 0.0,
+      "projected_1gb_MB": 342.77,
+      "elapsed_s": 128.85
+    },
+    "dial_6plus1_sym2tap_8Leff": {
+      "k_base": 6,
+      "tap_after_layers": [
+        2,
+        4
+      ],
+      "physical_blocks": 7,
+      "effective_layers_n_true": 8,
+      "n_params": 15942784,
+      "s2_xz_bytes": 6029176,
+      "weight_l2_mse": 0.04958249,
+      "bpb_n_false_toggle_off": 2.69523,
+      "bpb_n_true_all_taps": 2.69448,
+      "bolt_n_gain_bpb": -0.00075,
+      "per_tap_residual_norm_ratio": [
+        0.0553,
+        0.0444
+      ],
+      "toggle_off_max_abs_diff": 0.0,
+      "projected_1gb_MB": 342.84,
+      "elapsed_s": 163.08
+    },
+    "dial_7plus1_compound3_2_9Leff": {
+      "k_base": 7,
+      "tap_after_layers": [
+        3,
+        5
+      ],
+      "physical_blocks": 8,
+      "effective_layers_n_true": 9,
+      "n_params": 17321216,
+      "s2_xz_bytes": 6551528,
+      "weight_l2_mse": 0.04567723,
+      "bpb_n_false_toggle_off": 2.66912,
+      "bpb_n_true_all_taps": 2.66907,
+      "bolt_n_gain_bpb": -5e-05,
+      "per_tap_residual_norm_ratio": [
+        0.0436,
+        0.0376
+      ],
+      "toggle_off_max_abs_diff": 0.0,
+      "projected_1gb_MB": 340.19,
+      "elapsed_s": 179.15
+    },
+    "dial_8plus1_sym3tap_11Leff": {
+      "k_base": 8,
+      "tap_after_layers": [
+        2,
+        4,
+        6
+      ],
+      "physical_blocks": 9,
+      "effective_layers_n_true": 11,
+      "n_params": 18700800,
+      "s2_xz_bytes": 7074648,
+      "weight_l2_mse": 0.0423516,
+      "bpb_n_false_toggle_off": 2.65413,
+      "bpb_n_true_all_taps": 2.65664,
+      "bolt_n_gain_bpb": 0.00251,
+      "per_tap_residual_norm_ratio": [
+        0.0439,
+        0.035,
+        0.0277
+      ],
+      "toggle_off_max_abs_diff": 0.0,
+      "projected_1gb_MB": 339.15,
+      "elapsed_s": 205.84
+    }
+  },
+  "certifies_zero_unknowns": false
+}
