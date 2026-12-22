@@ -1,0 +1,202 @@
+{
+  "schema": "exp12_w10_10_ancestor_monad_hutter_arm_E/v1",
+  "arm": "E",
+  "created_utc": "2026-12-22T02:05:15Z",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "bpe_v8192_s2_bytes": 63192,
+  "certifies_zero_unknowns": false,
+  "xml_bijection_sha256_exact": true,
+  "xml_peel_ratio": 0.9471,
+  "tokenization_seams": {
+    "raw_byte_v256": {
+      "tok_per_byte": 1.0,
+      "tok_s2_bytes": 0,
+      "train_s": 297.29,
+      "toggle_off_diff": 0.0,
+      "s2": {
+        "n_molted_params": 5123840,
+        "n_quant_params": 5111808,
+        "eff_bpw_rans": 2.8573,
+        "s2_molted_lzma_bytes": 2029096,
+        "s2_molted_rans_bytes": 1982234,
+        "s2_double_rent_lzma_bytes": 4058192,
+        "s2_double_rent_rans_bytes": 3964468
+      },
+      "tower": {
+        "bpb": {
+          "static_0_prime": 2.55565,
+          "m1_fastweight_only": 2.4847,
+          "m2_ppm_star_kt_with_0_prime": 2.23958,
+          "mix_fixed_g015": 2.25415,
+          "mix_linear_w_ville_5g": 2.32326,
+          "mix_herbster_warmuth_fixed_share": 2.2853,
+          "mix_mahoney_logodds_ville_4monad": 2.24044,
+          "mix_recursive_m4_tower": 2.24044
+        },
+        "ppm_star_hits": 1992095,
+        "ppm_star_precision_pct": 63.63,
+        "ppm_star_per_order_precision": {
+          "12": {
+            "hits": 570159,
+            "prec_pct": 81.52
+          },
+          "8": {
+            "hits": 537534,
+            "prec_pct": 63.66
+          },
+          "6": {
+            "hits": 394882,
+            "prec_pct": 59.03
+          },
+          "4": {
+            "hits": 344718,
+            "prec_pct": 50.82
+          },
+          "3": {
+            "hits": 104246,
+            "prec_pct": 37.86
+          },
+          "2": {
+            "hits": 40556,
+            "prec_pct": 31.79
+          }
+        },
+        "final_fixed_share_weights": [
+          0.1356,
+          0.8131,
+          0.047,
+          0.0043
+        ],
+        "ville_nogood_trips": 749693
+      },
+      "proj_1gb_1x_rans_MB": 282.04
+    },
+    "raw_bpe_v8192": {
+      "tok_per_byte": 0.3328,
+      "tok_s2_bytes": 63192,
+      "train_s": 88.97,
+      "toggle_off_diff": 0.0,
+      "s2": {
+        "n_molted_params": 9187072,
+        "n_quant_params": 9175040,
+        "eff_bpw_rans": 2.8135,
+        "s2_molted_lzma_bytes": 3580832,
+        "s2_molted_rans_bytes": 3491201,
+        "s2_double_rent_lzma_bytes": 7161664,
+        "s2_double_rent_rans_bytes": 6982402
+      },
+      "tower": {
+        "bpb": {
+          "static_0_prime": 1.96931,
+          "m1_fastweight_only": 1.88986,
+          "m2_ppm_star_kt_with_0_prime": 1.77068,
+          "mix_fixed_g015": 1.75399,
+          "mix_linear_w_ville_5g": 1.80834,
+          "mix_herbster_warmuth_fixed_share": 1.78905,
+          "mix_mahoney_logodds_ville_4monad": 1.73382,
+          "mix_recursive_m4_tower": 1.73382
+        },
+        "ppm_star_hits": 491318,
+        "ppm_star_precision_pct": 47.96,
+        "ppm_star_per_order_precision": {
+          "12": {
+            "hits": 93027,
+            "prec_pct": 90.32
+          },
+          "8": {
+            "hits": 28263,
+            "prec_pct": 77.99
+          },
+          "6": {
+            "hits": 28607,
+            "prec_pct": 67.35
+          },
+          "4": {
+            "hits": 70885,
+            "prec_pct": 49.61
+          },
+          "3": {
+            "hits": 88431,
+            "prec_pct": 33.9
+          },
+          "2": {
+            "hits": 182105,
+            "prec_pct": 24.81
+          }
+        },
+        "final_fixed_share_weights": [
+          0.9786,
+          0.0168,
+          0.0008,
+          0.0038
+        ],
+        "ville_nogood_trips": 84850
+      },
+      "proj_1gb_1x_rans_MB": 220.28
+    },
+    "xml_peel_bpe_v8192": {
+      "tok_per_byte": 0.3138,
+      "tok_s2_bytes": 63668,
+      "train_s": 90.78,
+      "toggle_off_diff": 0.0,
+      "s2": {
+        "n_molted_params": 9187072,
+        "n_quant_params": 9175040,
+        "eff_bpw_rans": 2.8122,
+        "s2_molted_lzma_bytes": 3579652,
+        "s2_molted_rans_bytes": 3489642,
+        "s2_double_rent_lzma_bytes": 7159304,
+        "s2_double_rent_rans_bytes": 6979284
+      },
+      "tower": {
+        "bpb": {
+          "static_0_prime": 1.94806,
+          "m1_fastweight_only": 1.86834,
+          "m2_ppm_star_kt_with_0_prime": 1.7577,
+          "mix_fixed_g015": 1.73882,
+          "mix_linear_w_ville_5g": 1.7937,
+          "mix_herbster_warmuth_fixed_share": 1.77555,
+          "mix_mahoney_logodds_ville_4monad": 1.71222,
+          "mix_recursive_m4_tower": 1.71222
+        },
+        "ppm_star_hits": 451708,
+        "ppm_star_precision_pct": 44.47,
+        "ppm_star_per_order_precision": {
+          "12": {
+            "hits": 73061,
+            "prec_pct": 89.95
+          },
+          "8": {
+            "hits": 22017,
+            "prec_pct": 78.18
+          },
+          "6": {
+            "hits": 23911,
+            "prec_pct": 65.12
+          },
+          "4": {
+            "hits": 64624,
+            "prec_pct": 48.12
+          },
+          "3": {
+            "hits": 86111,
+            "prec_pct": 32.42
+          },
+          "2": {
+            "hits": 181984,
+            "prec_pct": 23.82
+          }
+        },
+        "final_fixed_share_weights": [
+          0.1559,
+          0.1153,
+          0.7279,
+          0.0009
+        ],
+        "ville_nogood_trips": 50748
+      },
+      "proj_1gb_1x_rans_MB": 217.58
+    }
+  },
+  "elapsed_s": 878.79
+}
