@@ -1,0 +1,48 @@
+{
+  "schema": "wtd_wave3_g6_duoattention_shadowkv_real_llm/v1",
+  "seam": "D3_FAT_MIDDLE_CONSOLIDATION__VS__D4_DECODE",
+  "created_utc": "2026-12-22T00:22:07Z",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "model": "/mnt/nvme/models/Qwen3.5-4B",
+  "kv_head_grid_shape": [
+    8,
+    4
+  ],
+  "retrieval_head_fraction": 0.3125,
+  "arms": {
+    "full_kv_100pct": {
+      "mode": "full_kv_100pct",
+      "heldout_needle_recall_pct": 100.0,
+      "heldout_needle_hits": "9/9",
+      "mean_kl_vs_full_kv": 0.0,
+      "kv_hbm_compression_ratio": 1.0,
+      "elapsed_s": 16.44
+    },
+    "uniform_sliding_window_35pct": {
+      "mode": "uniform_sliding_window_35pct",
+      "heldout_needle_recall_pct": 33.33,
+      "heldout_needle_hits": "3/9",
+      "mean_kl_vs_full_kv": 0.437173,
+      "kv_hbm_compression_ratio": 2.86,
+      "elapsed_s": 15.91
+    },
+    "duoattention_head_split_35pct": {
+      "mode": "duoattention_head_split_35pct",
+      "heldout_needle_recall_pct": 22.22,
+      "heldout_needle_hits": "2/9",
+      "mean_kl_vs_full_kv": 0.288323,
+      "kv_hbm_compression_ratio": 2.97,
+      "elapsed_s": 15.73
+    },
+    "duoattention_35pct_plus_kvarn_3bit": {
+      "mode": "duoattention_35pct_plus_kvarn_3bit",
+      "heldout_needle_recall_pct": 22.22,
+      "heldout_needle_hits": "2/9",
+      "mean_kl_vs_full_kv": 0.297118,
+      "kv_hbm_compression_ratio": 10.574,
+      "elapsed_s": 15.6
+    }
+  },
+  "elapsed_s": 70.72,
+  "certifies_zero_unknowns": false
+}

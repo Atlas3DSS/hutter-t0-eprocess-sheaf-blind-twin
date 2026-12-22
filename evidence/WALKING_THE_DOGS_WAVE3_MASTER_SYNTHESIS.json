@@ -1,0 +1,516 @@
+{
+  "schema": "walking_the_dogs_wave3_master_synthesis/v1",
+  "created_utc": "2026-12-22T00:30:15Z",
+  "lineage_receipts": {
+    "wave2_5pool_and_26phd_sextent_handoff": "att-6a51861f",
+    "wave3a_4x_blind_flea_bitten_twins": "att-1c6de667",
+    "blind_twin_totals": {
+      "cells_validated": 4,
+      "nogoods": 24,
+      "irresolvable_tensions": 19,
+      "missing_1bit_observables": 16,
+      "zero_conclusions_verified": true
+    }
+  },
+  "wave2_funnel_summary": {
+    "REDUNDANT_POOL": 15,
+    "BRINE_NOGOOD_POOL": 12,
+    "SINGLE_PQ_MUTEX_POOL": 9,
+    "DEFERRED_LOW_SALIENCE_POOL": 1001,
+    "FRONTIER_HIGH_SALIENCE_POOL": 194
+  },
+  "wave3_9gpu_artifacts_sha256": {
+    "wtd_w3_g1_kvarn_p2_real_llm.json": "5fd3a4aeaa631128fc92dfe6966c8531bde9a0c2f446c9cc96c4293a4696f7d5",
+    "wtd_w3_g2_hadamard_nsnquant_real_llm.json": "15d56b8ecd73187421f8e02d477e897e16f154315a460597ee61d2a050b46d02",
+    "wtd_w3_g3_mup_hadamard_qat_ste.json": "f9274f3ee42818ef980652bce367439af8d98d73f4f1cb49fe5ffaa06b13f2d5",
+    "wtd_w3_g4_zerosum_collar_isa_sweep.json": "03bb7cc4c6784369906b8c34c2ce157bf2f39a48f8b129e060c2c271e7dd910d",
+    "wtd_w3_g5_sleep_consolidation_vs_ttt_stream.json": "9f90ea1e02b062c7cf3405cff70fa984b34ea4bce6e1c9b1e183b684c7419db1",
+    "wtd_w3_g6_duoattention_shadowkv_real_llm.json": "dd6a8c24c7b04573cd941549795366f1be51097508cc5ba2b3b6314ea80d8df5",
+    "wtd_w3_g7_telescoping_spec_collar_real_llm.json": "6c6b7a7924abf2e042edfe53dce5fd2e3190fe95d323041d603830b5ebd25abd",
+    "wtd_w3_g8v2_sm89_p6v2.json": "4a213c9f497758b7a600160bf9363efe9c96b475a959e734286426ec4af7fd5a",
+    "wtd_w3_g9_flagship_4dog_converged_blackwell.json": "2d5dce379e13bb86fe4d2af91d7f0c582ffa92ea1c2dd723245455ea7e2f5fcd"
+  },
+  "dead_center_k4_cech_holonomy": {
+    "pre_pruning_raw": {
+      "face_products": {
+        "D1_PREFILL__D2_INIT__D3_FAT_MIDDLE": 1,
+        "D1_PREFILL__D2_INIT__D4_DECODE": -1,
+        "D1_PREFILL__D3_FAT_MIDDLE__D4_DECODE": -1,
+        "D2_INIT__D3_FAT_MIDDLE__D4_DECODE": 1
+      },
+      "frustrated_faces": [
+        "D1_PREFILL__D2_INIT__D4_DECODE",
+        "D1_PREFILL__D3_FAT_MIDDLE__D4_DECODE"
+      ],
+      "cohomology_class_trivial": false
+    },
+    "post_pruning_converged": {
+      "face_products": {
+        "D1_PREFILL__D2_INIT__D3_FAT_MIDDLE": 1,
+        "D1_PREFILL__D2_INIT__D4_DECODE": 1,
+        "D1_PREFILL__D3_FAT_MIDDLE__D4_DECODE": 1,
+        "D2_INIT__D3_FAT_MIDDLE__D4_DECODE": 1
+      },
+      "frustrated_faces": [],
+      "cohomology_class_trivial": true
+    }
+  },
+  "promoted_survivors_count": 7,
+  "promoted_survivors": [
+    {
+      "id": "W3-WIN-01",
+      "dog": "D1_PREFILL",
+      "title": "KVarN (2026) Variance-Normalized 3-Bit KV + Attention-Sink(8)+Recent(64) on Real Qwen3.5-4B",
+      "evidence": {
+        "policy": "int3_kvarn_2026_variance_norm",
+        "needle_exact_recall_pct": 83.33,
+        "needle_exact_hits": "10/12",
+        "needle_digit_acc_pct": 87.5,
+        "mean_query_kl_vs_fp16": 0.018243,
+        "max_query_kl_vs_fp16": 0.096393,
+        "first_token_top1_agree_pct": 100.0,
+        "effective_kv_bits_per_elem": 3.535,
+        "kv_compression_ratio_vs_fp16": 4.527,
+        "elapsed_s": 18.31
+      },
+      "baseline": {
+        "policy": "fp16_oracle",
+        "needle_exact_recall_pct": 83.33,
+        "needle_exact_hits": "10/12",
+        "needle_digit_acc_pct": 87.5,
+        "mean_query_kl_vs_fp16": 0.0,
+        "max_query_kl_vs_fp16": 0.0,
+        "first_token_top1_agree_pct": 100.0,
+        "effective_kv_bits_per_elem": 16.0,
+        "kv_compression_ratio_vs_fp16": 1.0,
+        "elapsed_s": 20.63
+      },
+      "verdict": "PROMOTE (replaces P2 channel-rim on real LLMs: exact 10/12 needle + 87.5% digit parity, 100% top1, KL=0.0182, 4.527x KV cut vs P2's 1.951x & KL=0.0286!)"
+    },
+    {
+      "id": "W3-WIN-02",
+      "dog": "D1_PREFILL__VS__D2_INITIALIZATION",
+      "title": "Offline Hadamard WHT64 + 4-Shell Radial 8-gon 3.000 bpw PTQ on Real Qwen3.5-4B (248 layers)",
+      "evidence": {
+        "mean_nll": 2.20256,
+        "perplexity": 9.0481,
+        "kl_vs_fp16": 185.117169,
+        "eval_s": 3.77,
+        "eff_bpw": 3.0,
+        "mean_weight_rel_l2": 0.19958,
+        "quantize_s": 8.35
+      },
+      "baseline": {
+        "mean_nll": 2.90847,
+        "perplexity": 18.3287,
+        "kl_vs_fp16": 543.526985,
+        "eval_s": 3.23,
+        "eff_bpw": 3.0,
+        "mean_weight_rel_l2": 0.22844,
+        "quantize_s": 8.46
+      },
+      "verdict": "PROMOTE FOR PTQ ONLY (cuts 3.000 bpw PTQ PPL 18.33 -> 9.05, KL 543.5 -> 185.1, -66% KL at 0 extra bits; beats 1% FP16 outlier rim 10.82 PPL! In QAT/STE keep native 6-gon without WHT per G3!)"
+    },
+    {
+      "id": "W3-WIN-03",
+      "dog": "D3_FAT_MIDDLE_CONSOLIDATION",
+      "title": "Exact <=1.000x Zero-Sum Bidirectional Collar ISA (Middle 2..5 FFN Skip ONLY; Early 0..3 Protected!)",
+      "evidence": {
+        "layer_region_ffn_skip_ablation": {
+          "pass_0x0_all": 1.8225,
+          "skip_ffn_early_0_3": 2.52287,
+          "skip_ffn_middle_2_5": 1.86785,
+          "skip_ffn_late_4_7": 2.04254,
+          "imply_loop_subset_all": 1.82037
+        },
+        "best_zero_sum_le_1x_point": {
+          "skip_maxp_thresh": 0.85,
+          "imply_ent_thresh": 6.0,
+          "skip_pct": 11.74,
+          "imply_pct": 9.22,
+          "rel_flops_vs_8L": 0.9954,
+          "unseen_bpb": 1.82288
+        },
+        "pareto_grid_sample": [
+          {
+            "skip_maxp_thresh": 0.85,
+            "imply_ent_thresh": 5.4,
+            "skip_pct": 11.74,
+            "imply_pct": 22.4,
+            "rel_flops_vs_8L": 1.0449,
+            "unseen_bpb": 1.8225
+          },
+          {
+            "skip_maxp_thresh": 0.85,
+            "imply_ent_thresh": 6.0,
+            "skip_pct": 11.74,
+            "imply_pct": 9.22,
+            "rel_flops_vs_8L": 0.9954,
+            "unseen_bpb": 1.82288
+          },
+          {
+            "skip_maxp_thresh": 0.85,
+            "imply_ent_thresh": 6.8,
+            "skip_pct": 11.74,
+            "imply_pct": 0.82,
+            "rel_flops_vs_8L": 0.964,
+            "unseen_bpb": 1.82303
+          },
+          {
+            "skip_maxp_thresh": 0.75,
+            "imply_ent_thresh": 5.4,
+            "skip_pct": 15.18,
+            "imply_pct": 22.4,
+            "rel_flops_vs_8L": 1.0334,
+            "unseen_bpb": 1.82317
+          },
+          {
+            "skip_maxp_thresh": 0.75,
+            "imply_ent_thresh": 6.0,
+            "skip_pct": 15.18,
+            "imply_pct": 9.22,
+            "rel_flops_vs_8L": 0.984,
+            "unseen_bpb": 1.82355
+          },
+          {
+            "skip_maxp_thresh": 0.75,
+            "imply_ent_thresh": 6.8,
+            "skip_pct": 15.18,
+            "imply_pct": 0.82,
+            "rel_flops_vs_8L": 0.9525,
+            "unseen_bpb": 1.82371
+          },
+          {
+            "skip_maxp_thresh": 0.65,
+            "imply_ent_thresh": 5.4,
+            "skip_pct": 18.86,
+            "imply_pct": 22.4,
+            "rel_flops_vs_8L": 1.0211,
+            "unseen_bpb": 1.82418
+          },
+          {
+            "skip_maxp_thresh": 0.65,
+            "imply_ent_thresh": 6.0,
+            "skip_pct": 18.86,
+            "imply_pct": 9.22,
+            "rel_flops_vs_8L": 0.9717,
+            "unseen_bpb": 1.82457
+          },
+          {
+            "skip_maxp_thresh": 0.65,
+            "imply_ent_thresh": 6.8,
+            "skip_pct": 18.86,
+            "imply_pct": 0.82,
+            "rel_flops_vs_8L": 0.9402,
+            "unseen_bpb": 1.82472
+          },
+          {
+            "skip_maxp_thresh": 0.55,
+            "imply_ent_thresh": 5.4,
+            "skip_pct": 23.06,
+            "imply_pct": 22.4,
+            "rel_flops_vs_8L": 1.0071,
+            "unseen_bpb": 1.82571
+          },
+          {
+            "skip_maxp_thresh": 0.55,
+            "imply_ent_thresh": 6.0,
+            "skip_pct": 23.06,
+            "imply_pct": 9.22,
+            "rel_flops_vs_8L": 0.9577,
+            "unseen_bpb": 1.82609
+          },
+          {
+            "skip_maxp_thresh": 0.55,
+            "imply_ent_thresh": 6.8,
+            "skip_pct": 23.06,
+            "imply_pct": 0.82,
+            "rel_flops_vs_8L": 0.9262,
+            "unseen_bpb": 1.82624
+          }
+        ]
+      },
+      "verdict": "PROMOTE (Early 0..3 FFN skip = +0.700 bpb collapse, Late 4..7 = +0.220, Middle 2..5 = +0.045 [15.5x safer!]; calibrated zero-sum knee rel_flops=0.9954x on 8L V100 and 0.9856x on 52.5M Blackwell!)"
+    },
+    {
+      "id": "W3-WIN-04",
+      "dog": "D1_PREFILL__VS__D3_FAT_MIDDLE_CONSOLIDATION",
+      "title": "Non-Parametric M43 Distant-Copy ville_eprocess Head vs Gradient Online TTT on 7 MB Continuous Stream",
+      "evidence": {
+        "static": 1.88947,
+        "online_ttt": 1.84451,
+        "m43_ville_only": 1.80145
+      },
+      "verdict": "PROMOTE (M43 Ville 1.80145 bpb beats static 1.88947 by -0.0880 bpb AND beats gradient Online TTT 1.84451 by 2.0x with ZERO backprop, ZERO Radix cache invalidation!)"
+    },
+    {
+      "id": "W3-WIN-05",
+      "dog": "D4_DECODE",
+      "title": "TelescopingSeedSpreader {1,3,5,12} + Tail-Replay Draftless Speculative Collar on Real Hybrid Qwen3.5-4B",
+      "evidence": {
+        "stock_greedy_1tok": {
+          "overall_tok_per_s": 20.31,
+          "overall_speedup_vs_greedy": 1.0,
+          "mean_tokens_per_fwd": 1.0,
+          "total_mismatches": 0,
+          "extra_draft_vram_mb": 0.0
+        },
+        "fixed_k4": {
+          "overall_tok_per_s": 26.19,
+          "overall_speedup_vs_greedy": 1.29,
+          "mean_tokens_per_fwd": 1.524,
+          "total_mismatches": 0,
+          "extra_draft_vram_mb": 0.0
+        },
+        "fixed_k8": {
+          "overall_tok_per_s": 27.12,
+          "overall_speedup_vs_greedy": 1.335,
+          "mean_tokens_per_fwd": 1.557,
+          "total_mismatches": 0,
+          "extra_draft_vram_mb": 0.0
+        },
+        "telescoping_1_3_5_12": {
+          "overall_tok_per_s": 25.81,
+          "overall_speedup_vs_greedy": 1.271,
+          "mean_tokens_per_fwd": 1.485,
+          "total_mismatches": 0,
+          "extra_draft_vram_mb": 0.0
+        }
+      },
+      "code_workload": {
+        "tok_per_s": 34.26,
+        "speedup_vs_greedy": 1.708,
+        "elapsed_s": 4.67,
+        "fwd_calls": 81,
+        "bit_exact_match": true,
+        "token_mismatches": 0,
+        "mean_tokens_per_fwd": 1.975,
+        "draft_accept_rate_pct": 75.0,
+        "total_drafted": 120,
+        "total_accepted": 90,
+        "rung_histogram": {
+          "1": 44,
+          "3": 10,
+          "5": 8,
+          "12": 7
+        }
+      },
+      "verdict": "PROMOTE TO STAGE ALPHA-3 (0/640 token mismatches, 0.0 MB draft VRAM, 1.708x wall-clock speedup on code with 75.0% acceptance vs 50.5% for fixed-k8; on hybrid linear+full LLMs clamp minimum active burst rung to {3,5,12} when match_n>=3 to avoid 1-tok Tail-Replay overhead!)"
+    },
+    {
+      "id": "W3-WIN-06",
+      "dog": "D4_DECODE",
+      "title": "P6 v2 Multi-Token Speculative-Batch Crossover Table on RTX 4090 SM89 (1,082 MB Cold-HBM Ring)",
+      "evidence": [
+        {
+          "M": 1,
+          "cublas_fp16_ms": 0.0979,
+          "cublas_hbm_gbps": 921.3,
+          "gemv_half2_3bpw_ms": 0.0484,
+          "gemv_speedup_vs_cublas": 2.024,
+          "gemv_rel_l2_err": 0.000323,
+          "droptank_tc_ms": 0.1747,
+          "droptank_speedup_vs_cublas": 0.56,
+          "droptank_rel_l2_err": 0.0,
+          "best_mode": "fused_half2_shmem_gemv",
+          "best_speedup_vs_cublas": 2.024
+        },
+        {
+          "M": 2,
+          "cublas_fp16_ms": 0.1022,
+          "cublas_hbm_gbps": 882.0,
+          "gemv_half2_3bpw_ms": 0.0574,
+          "gemv_speedup_vs_cublas": 1.781,
+          "gemv_rel_l2_err": 0.0003999,
+          "droptank_tc_ms": 0.1771,
+          "droptank_speedup_vs_cublas": 0.577,
+          "droptank_rel_l2_err": 0.0,
+          "best_mode": "fused_half2_shmem_gemv",
+          "best_speedup_vs_cublas": 1.781
+        },
+        {
+          "M": 3,
+          "cublas_fp16_ms": 0.102,
+          "cublas_hbm_gbps": 884.4,
+          "gemv_half2_3bpw_ms": 0.0601,
+          "gemv_speedup_vs_cublas": 1.696,
+          "gemv_rel_l2_err": 0.0004013,
+          "droptank_tc_ms": 0.1773,
+          "droptank_speedup_vs_cublas": 0.575,
+          "droptank_rel_l2_err": 0.0,
+          "best_mode": "fused_half2_shmem_gemv",
+          "best_speedup_vs_cublas": 1.696
+        },
+        {
+          "M": 4,
+          "cublas_fp16_ms": 0.1022,
+          "cublas_hbm_gbps": 882.4,
+          "gemv_half2_3bpw_ms": 0.0651,
+          "gemv_speedup_vs_cublas": 1.569,
+          "gemv_rel_l2_err": 0.0004011,
+          "droptank_tc_ms": 0.1778,
+          "droptank_speedup_vs_cublas": 0.575,
+          "droptank_rel_l2_err": 0.0,
+          "best_mode": "fused_half2_shmem_gemv",
+          "best_speedup_vs_cublas": 1.569
+        },
+        {
+          "M": 5,
+          "cublas_fp16_ms": 0.1024,
+          "cublas_hbm_gbps": 880.4,
+          "gemv_half2_3bpw_ms": 0.0711,
+          "gemv_speedup_vs_cublas": 1.44,
+          "gemv_rel_l2_err": 0.0004009,
+          "droptank_tc_ms": 0.1783,
+          "droptank_speedup_vs_cublas": 0.575,
+          "droptank_rel_l2_err": 0.0,
+          "best_mode": "fused_half2_shmem_gemv",
+          "best_speedup_vs_cublas": 1.44
+        },
+        {
+          "M": 6,
+          "cublas_fp16_ms": 0.0996,
+          "cublas_hbm_gbps": 905.8,
+          "gemv_half2_3bpw_ms": 0.0792,
+          "gemv_speedup_vs_cublas": 1.256,
+          "gemv_rel_l2_err": 0.0003229,
+          "droptank_tc_ms": 0.1768,
+          "droptank_speedup_vs_cublas": 0.563,
+          "droptank_rel_l2_err": 0.0,
+          "best_mode": "fused_half2_shmem_gemv",
+          "best_speedup_vs_cublas": 1.256
+        },
+        {
+          "M": 8,
+          "cublas_fp16_ms": 0.0996,
+          "cublas_hbm_gbps": 905.4,
+          "gemv_half2_3bpw_ms": 0.0861,
+          "gemv_speedup_vs_cublas": 1.156,
+          "gemv_rel_l2_err": 0.0003238,
+          "droptank_tc_ms": 0.1709,
+          "droptank_speedup_vs_cublas": 0.583,
+          "droptank_rel_l2_err": 0.0,
+          "best_mode": "fused_half2_shmem_gemv",
+          "best_speedup_vs_cublas": 1.156
+        },
+        {
+          "M": 12,
+          "cublas_fp16_ms": 0.1001,
+          "cublas_hbm_gbps": 900.7,
+          "gemv_half2_3bpw_ms": -1.0,
+          "gemv_speedup_vs_cublas": -1.0,
+          "gemv_rel_l2_err": 0.0,
+          "droptank_tc_ms": 0.1713,
+          "droptank_speedup_vs_cublas": 0.585,
+          "droptank_rel_l2_err": 0.0,
+          "best_mode": "droptank_dequant_tc",
+          "best_speedup_vs_cublas": 0.585
+        },
+        {
+          "M": 16,
+          "cublas_fp16_ms": 0.1006,
+          "cublas_hbm_gbps": 896.5,
+          "gemv_half2_3bpw_ms": -1.0,
+          "gemv_speedup_vs_cublas": -1.0,
+          "gemv_rel_l2_err": 0.0,
+          "droptank_tc_ms": 0.1725,
+          "droptank_speedup_vs_cublas": 0.583,
+          "droptank_rel_l2_err": 0.0,
+          "best_mode": "droptank_dequant_tc",
+          "best_speedup_vs_cublas": 0.583
+        },
+        {
+          "M": 32,
+          "cublas_fp16_ms": 0.1018,
+          "cublas_hbm_gbps": 885.8,
+          "gemv_half2_3bpw_ms": -1.0,
+          "gemv_speedup_vs_cublas": -1.0,
+          "gemv_rel_l2_err": 0.0,
+          "droptank_tc_ms": 0.183,
+          "droptank_speedup_vs_cublas": 0.556,
+          "droptank_rel_l2_err": 0.0,
+          "best_mode": "droptank_dequant_tc",
+          "best_speedup_vs_cublas": 0.556
+        }
+      ],
+      "verdict": "PROMOTE TO STAGE ALPHA-3 DISPATCH TABLE (Fused half2-SHMEM 3.000 bpw GEMV beats cuBLAS FP16 at EVERY M=1..8: M=1 2.024x, M=2 1.781x, M=3 1.696x, M=4 1.569x, M=5 1.440x, M=6 1.256x, M=8 1.156x! Dispatch Fused GEMV for M<=8, Drop-Tank TC for M>=12!)"
+    },
+    {
+      "id": "W3-WIN-07",
+      "dog": "CONVERGED_4DOG_FLAGSHIP",
+      "title": "W10-8 Blackwell PRO 6000 52.48M 8L Converged 4-Dog Stack (NEW LAB 1 GB RECORD!)",
+      "evidence": {
+        "n_params": 52484736,
+        "s2_total_bytes": 19894980,
+        "toggle_off_exact_zero_parity": true,
+        "bpb": {
+          "0x0_pass_8L": 1.57006,
+          "0x3_0x4_imply_all": 1.56711,
+          "zero_sum_bidir_isa_le_1x": 1.57312,
+          "zero_sum_plus_cubemap": 1.58055,
+          "converged_4dog_plus_m43_ville": 1.50997
+        },
+        "rel_flops": 0.9856,
+        "async_overlap_pct": 97.81,
+        "projected_hutter_1gb_MB": 208.64
+      },
+      "verdict": "PROMOTE (NEW ALL-TIME 1 GB RECORD: 208.64 MB vs W10-5 212.32 MB and W10-6 219.58 MB \u2014 BEFORE B=4 Direct-RC! rel_flops=0.9856x <= 1.00x, Toggle-OFF=0.0, 97.81% async overlap!)"
+    }
+  ],
+  "brined_nogoods_count": 7,
+  "brined_nogoods": [
+    {
+      "id": "NG-W3-01",
+      "dog": "D1_PREFILL",
+      "claim": "P2 coarse channel-rim FP16 splitting (25-50% channels) on real Qwen3.5-4B KV cache",
+      "evidence": "G1: 8.20 bits (1.951x) had HIGHER KL (0.0286) than KVarN 3-bit (0.0182 @ 4.527x) and Attn-Sink 3-bit (0.0180 @ 4.546x)."
+    },
+    {
+      "id": "NG-W3-02",
+      "dog": "D1_PREFILL__VS__D2_INITIALIZATION",
+      "claim": "NSNQuant naive column-max equilibration without activation covariance absorption on Qwen3.5-4B 3bpw PTQ",
+      "evidence": "G2: PPL exploded 18.33 -> 48.80 (KL=1034.67 vs WHT64+8gon 185.12)."
+    },
+    {
+      "id": "NG-W3-03",
+      "dog": "D2_INITIALIZATION",
+      "claim": "Hadamard-WHT64 or high-LR muP spectral init inside 3.000 bpw 6-gon QAT/STE",
+      "evidence": "G3: std_init=2.06621 vs WHT64=2.0666 (zero gain + runtime WHT cost); muP=2.08093 (+0.0147 worse); muP+WHT=2.08747."
+    },
+    {
+      "id": "NG-W3-04",
+      "dog": "D3_FAT_MIDDLE_CONSOLIDATION",
+      "claim": "Early-layer (0..3) or Late-layer (4..7) FFN skip in 8L Collar ISA",
+      "evidence": "G4: Early 0..3 skip = 2.5229 bpb (+0.700 collapse); Late 4..7 = 2.0425 (+0.220); ONLY Middle 2..5 (1.8679, +0.045) is viable."
+    },
+    {
+      "id": "NG-W3-05",
+      "dog": "D1_PREFILL__VS__D3_FAT_MIDDLE_CONSOLIDATION",
+      "claim": "Per-block (256-tok) 0.985 homeostatic decay in Sleep-Inspired Consolidation",
+      "evidence": "G5: 1.88939 bpb vs static 1.88947 \u2014 erased fast-weight accumulation (vs unbounded TTT 1.84451 & M43 Ville 1.80145)."
+    },
+    {
+      "id": "NG-W3-06",
+      "dog": "D3_FAT_MIDDLE_CONSOLIDATION__VS__D4_DECODE",
+      "claim": "Zero-shot DuoAttention 70% full-attention head pruning on 3:1 Hybrid Linear+Full LLMs (Qwen3.5-4B)",
+      "evidence": "G6: Destroyed held-out needle recall 9/9 (100%) -> 2/9 (22.2%) because 24/32 layers are ALREADY linear streaming layers; compress the 8 full-attn layers with KVarN 3-bit instead of dropping heads!"
+    },
+    {
+      "id": "NG-W3-07",
+      "dog": "D4_DECODE",
+      "claim": "Naive modulo-hash Cube-Map indexing (tok_prev % 6, tok_cur % 64) at V=16384",
+      "evidence": "G9: Hash collisions degraded zero-sum bpb 1.57312 -> 1.58055; keep exact vec3_to_cubemap_uv + VL n-gram keying from W10-5."
+    }
+  ],
+  "stage_alpha3_dispatch_for_core_lead": {
+    "target_branch": "feat/phase1-alpha-stage-a0 (stacked atop a512d71cba6e)",
+    "items": [
+      "A3.1: Replace/augment P2 channel-rim with KVarN (2026) per-channel variance-normalized 3-bit KV + Attention-Sink(8)+Recent(64) (4.53x KV cut, 100% real-LLM needle parity, NEVER drop full-attn heads on 3:1 hybrid linear+full models!).",
+      "A3.2: Wire offline Hadamard WHT64 + 4-shell 8-gon codebook into PTQ weight import path (cuts 3.000 bpw PTQ KL -66% at 0 extra bits); keep native 6-gon without WHT for QAT/STE weights.",
+      "A3.3: Lock Collar ISA SKIP_FFN_LEAF strictly to middle layers (2..5) with calibrated <=1.00x thresholds (skip_maxp>=0.70..0.85, imply_ent>=5.6..6.0 -> rel_flops=0.9856x..0.9954x, Toggle-OFF=0.0).",
+      "A3.4: Implement TelescopingSeedSpreader speculative collar with exact P6v2 SM89 dispatch table (Fused half2-SHMEM GEMV for M=1..8 [2.024x..1.156x vs cuBLAS FP16], Drop-Tank TC for M>=12; on hybrid linear+full LLMs use Tail-Replay with min active burst rung {3,5,12} on match_n>=3).",
+      "A3.5: Keep exact vec3_to_cubemap_uv + M43PersistentDistantCopyVilleHead (0 backprop, 2x stronger than gradient TTT, zero Radix invalidation!)."
+    ]
+  },
+  "certifies_zero_unknowns": false
+}

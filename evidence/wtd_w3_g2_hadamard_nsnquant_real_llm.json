@@ -1,0 +1,66 @@
+{
+  "schema": "wtd_wave3_g2_hadamard_nsnquant_real_llm/v1",
+  "seam": "D1_PREFILL__VS__D2_INITIALIZATION",
+  "created_utc": "2026-12-22T00:22:08Z",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "model": "/mnt/nvme/models/Qwen3.5-4B",
+  "n_linear_layers": 248,
+  "wht64_activation_overhead_us_per_layer_512x2560": 25.81,
+  "arms": {
+    "fp16_oracle": {
+      "mean_nll": 1.88455,
+      "perplexity": 6.5834,
+      "kl_vs_fp16": 0.0,
+      "eval_s": 6.13,
+      "eff_bpw": 16.0,
+      "mean_weight_rel_l2": 0.0
+    },
+    "6gon_3bpw_raw_ptq": {
+      "mean_nll": 2.90847,
+      "perplexity": 18.3287,
+      "kl_vs_fp16": 543.526985,
+      "eval_s": 3.23,
+      "eff_bpw": 3.0,
+      "mean_weight_rel_l2": 0.22844,
+      "quantize_s": 8.46
+    },
+    "6gon_3bpw_hadamard_wht64_ptq": {
+      "mean_nll": 2.33679,
+      "perplexity": 10.348,
+      "kl_vs_fp16": 255.495995,
+      "eval_s": 3.23,
+      "eff_bpw": 3.0,
+      "mean_weight_rel_l2": 0.21783,
+      "quantize_s": 8.42
+    },
+    "6gon_3bpw_nsnquant_doublenorm_wht64": {
+      "mean_nll": 3.88763,
+      "perplexity": 48.7953,
+      "kl_vs_fp16": 1034.670689,
+      "eval_s": 3.32,
+      "eff_bpw": 3.01,
+      "mean_weight_rel_l2": 0.21929,
+      "quantize_s": 8.41
+    },
+    "6gon_3bpw_outlier_1pct_fp16_rim": {
+      "mean_nll": 2.38118,
+      "perplexity": 10.8177,
+      "kl_vs_fp16": 274.311619,
+      "eval_s": 3.97,
+      "eff_bpw": 3.13,
+      "mean_weight_rel_l2": 0.21972,
+      "quantize_s": 8.59
+    },
+    "8gon_3bpw_hadamard_wht64_ptq": {
+      "mean_nll": 2.20256,
+      "perplexity": 9.0481,
+      "kl_vs_fp16": 185.117169,
+      "eval_s": 3.77,
+      "eff_bpw": 3.0,
+      "mean_weight_rel_l2": 0.19958,
+      "quantize_s": 8.35
+    }
+  },
+  "elapsed_s": 79.9,
+  "certifies_zero_unknowns": false
+}

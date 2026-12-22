@@ -1,0 +1,85 @@
+{
+  "schema": "wtd_wave3_g5_sleep_consolidation_vs_ttt/v1",
+  "seam": "D1_PREFILL__VS__D3_FAT_MIDDLE_CONSOLIDATION",
+  "created_utc": "2026-12-22T00:25:07Z",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "arms": {
+    "static_frozen_backbone": {
+      "mode": "static_frozen_backbone",
+      "overall_7mb_bpb": 1.88947,
+      "per_regime_bpb": {
+        "Q1": 1.90554,
+        "Q2": 1.93396,
+        "Q3": 1.86841,
+        "Q4": 1.85801,
+        "Q5": 1.91717,
+        "Q6": 1.87499,
+        "Q7": 1.86822
+      },
+      "q7_minus_q1_drift": -0.03732,
+      "elapsed_s": 5.67
+    },
+    "online_ttt_unbounded": {
+      "mode": "online_ttt_unbounded",
+      "overall_7mb_bpb": 1.84451,
+      "per_regime_bpb": {
+        "Q1": 1.8986,
+        "Q2": 1.87902,
+        "Q3": 1.84996,
+        "Q4": 1.82884,
+        "Q5": 1.89195,
+        "Q6": 1.85595,
+        "Q7": 1.70722
+      },
+      "q7_minus_q1_drift": -0.19138,
+      "elapsed_s": 19.4
+    },
+    "sleep_consolidate_forget": {
+      "mode": "sleep_consolidate_forget",
+      "overall_7mb_bpb": 1.88939,
+      "per_regime_bpb": {
+        "Q1": 1.90553,
+        "Q2": 1.93353,
+        "Q3": 1.86841,
+        "Q4": 1.85801,
+        "Q5": 1.91717,
+        "Q6": 1.87499,
+        "Q7": 1.86808
+      },
+      "q7_minus_q1_drift": -0.03745,
+      "elapsed_s": 19.95
+    },
+    "m43_ville_only": {
+      "mode": "m43_ville_only",
+      "overall_7mb_bpb": 1.80145,
+      "per_regime_bpb": {
+        "Q1": 1.85025,
+        "Q2": 1.81263,
+        "Q3": 1.81822,
+        "Q4": 1.79923,
+        "Q5": 1.84165,
+        "Q6": 1.81231,
+        "Q7": 1.67588
+      },
+      "q7_minus_q1_drift": -0.17437,
+      "elapsed_s": 17.04
+    },
+    "sleep_plus_m43_ville": {
+      "mode": "sleep_plus_m43_ville",
+      "overall_7mb_bpb": 1.80143,
+      "per_regime_bpb": {
+        "Q1": 1.85025,
+        "Q2": 1.81251,
+        "Q3": 1.81822,
+        "Q4": 1.79923,
+        "Q5": 1.84165,
+        "Q6": 1.81231,
+        "Q7": 1.67586
+      },
+      "q7_minus_q1_drift": -0.17439,
+      "elapsed_s": 31.17
+    }
+  },
+  "elapsed_s": 256.53,
+  "certifies_zero_unknowns": false
+}

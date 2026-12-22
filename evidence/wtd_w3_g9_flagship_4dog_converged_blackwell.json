@@ -1,0 +1,51 @@
+{
+  "schema": "wtd_wave3_g9_flagship_4dog_converged_blackwell/v1",
+  "dogs": [
+    "D1_PREFILL",
+    "D2_INITIALIZATION",
+    "D3_FAT_MIDDLE_CONSOLIDATION",
+    "D4_DECODE"
+  ],
+  "created_utc": "2026-12-22T00:26:33Z",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "n_params": 52484736,
+  "train_elapsed_s": 250.04,
+  "weight_l2_mse": 0.00642799,
+  "s2_weights_xz_bytes": 19761416,
+  "s2_bpe_xz_bytes": 132028,
+  "s2_cubemap_bytes": 1536,
+  "s2_total_bytes": 19894980,
+  "toggle_off_max_abs_diff": 0.0,
+  "pass1_invariance_diff": 0.0,
+  "toggle_off_exact_zero_parity": true,
+  "unseen_95m_97m_bpb": {
+    "0x0_pass_8L": 1.57006,
+    "0x3_0x4_imply_all": 1.56711,
+    "zero_sum_bidir_isa_le_1x": 1.57312,
+    "zero_sum_plus_cubemap": 1.58055,
+    "converged_4dog_plus_m43_ville": 1.50997
+  },
+  "zero_sum_collar_config": {
+    "skip_t": 0.7,
+    "imply_t": 5.6,
+    "skip_pct": 23.75,
+    "imply_pct": 17.26,
+    "rel_flops": 0.9856,
+    "bpb": 1.57312
+  },
+  "m43_ville_stats": {
+    "hits": 198395,
+    "precision_pct": 71.49,
+    "final_w_ville": 0.05
+  },
+  "async_cpu_overlap": {
+    "gpu_ms": 20836.04,
+    "cpu_ms": 443.35,
+    "bubble_ms": 9.718,
+    "overlap_pct": 97.81
+  },
+  "projected_hutter_100mb_MB": 38.77,
+  "projected_hutter_1gb_MB": 208.64,
+  "elapsed_s": 332.57,
+  "certifies_zero_unknowns": false
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "wtd_wave3_g3_mup_hadamard_qat_ste/v1",
+  "dog": "D2_INITIALIZATION",
+  "created_utc": "2026-12-22T00:28:45Z",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "arms": {
+    "std_init_6gon_qat_ste": {
+      "use_wht64": false,
+      "mup_spectral_init": false,
+      "unseen_95m_97m_bpb": 2.06621,
+      "train_loss_curve": {
+        "step_250": 5.36525,
+        "step_600": 5.05966,
+        "step_1200": 4.30039
+      },
+      "train_elapsed_s": 71.65,
+      "ms_per_step": 59.71
+    },
+    "mup_spectral_init_6gon_qat_ste": {
+      "use_wht64": false,
+      "mup_spectral_init": true,
+      "unseen_95m_97m_bpb": 2.08093,
+      "train_loss_curve": {
+        "step_250": 5.31518,
+        "step_600": 5.03666,
+        "step_1200": 4.33307
+      },
+      "train_elapsed_s": 71.41,
+      "ms_per_step": 59.51
+    },
+    "hadamard_wht64_6gon_qat_ste": {
+      "use_wht64": true,
+      "mup_spectral_init": false,
+      "unseen_95m_97m_bpb": 2.0666,
+      "train_loss_curve": {
+        "step_250": 5.36525,
+        "step_600": 5.0574,
+        "step_1200": 4.30093
+      },
+      "train_elapsed_s": 72.17,
+      "ms_per_step": 60.14
+    },
+    "mup_plus_hadamard_wht64_6gon_qat_ste": {
+      "use_wht64": true,
+      "mup_spectral_init": true,
+      "unseen_95m_97m_bpb": 2.08747,
+      "train_loss_curve": {
+        "step_250": 5.31861,
+        "step_600": 5.04839,
+        "step_1200": 4.34626
+      },
+      "train_elapsed_s": 73.2,
+      "ms_per_step": 61.0
+    }
+  },
+  "elapsed_s": 610.82,
+  "certifies_zero_unknowns": false
+}
