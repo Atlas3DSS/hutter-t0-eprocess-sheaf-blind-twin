@@ -1,0 +1,39 @@
+{
+  "schema": "exp12_w10_9b_bolt_precision_ablation/v1",
+  "created_utc": "2026-12-22T01:45:16Z",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "arms": {
+    "fp16_body__fp16_bolt": {
+      "bpb_n_off": 1.83224,
+      "bpb_n_on": 1.82724,
+      "delta_on_minus_off": -0.005,
+      "taps": [
+        0.077,
+        0.0655,
+        0.0467
+      ]
+    },
+    "3bpw_body__3bpw_bolt": {
+      "bpb_n_off": 1.82225,
+      "bpb_n_on": 1.81726,
+      "delta_on_minus_off": -0.00499,
+      "taps": [
+        0.0736,
+        0.0649,
+        0.0467
+      ]
+    },
+    "3bpw_body__fp16_bolt": {
+      "bpb_n_off": 1.82225,
+      "bpb_n_on": 1.81727,
+      "delta_on_minus_off": -0.00498,
+      "taps": [
+        0.078,
+        0.0683,
+        0.0489
+      ]
+    }
+  },
+  "elapsed_s": 306.78,
+  "certifies_zero_unknowns": false
+}

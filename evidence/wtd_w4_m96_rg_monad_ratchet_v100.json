@@ -1,0 +1,45 @@
+{
+  "schema": "wtd_w4_m96_rg_monad_ratchet/v1",
+  "created_utc": "2026-12-22T01:48:20Z",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "toggle_off_0_prime_max_abs_diff": 0.0,
+  "nogood_l1_lambda": 0.08,
+  "stages": {
+    "stage0_sealed_0_prime_8L_3bpw": {
+      "bpb": 1.92967,
+      "s2_xz_bytes": 6738652
+    },
+    "stage1_bolted_monad_m1_under_nogood": {
+      "bpb": 1.92294,
+      "delta_vs_0_prime": -0.00673,
+      "surviving_gates": [
+        0.0152,
+        0.0086,
+        0.0066
+      ],
+      "survived_nogood_pressure": false
+    },
+    "stage2_bolted_dyad_m1_m2_under_nogood": {
+      "bpb": 1.92077,
+      "delta_vs_m1": -0.00217,
+      "delta_vs_0_prime": -0.0089,
+      "surviving_gates": [
+        0.0071,
+        0.0041,
+        0.003
+      ]
+    },
+    "stage3_matched_control_8L_3bpw": {
+      "bpb": 1.86583,
+      "s2_xz_bytes": 6795476
+    },
+    "stage3_rg_crunch_0_double_prime_8L_3bpw": {
+      "bpb": 1.87547,
+      "s2_xz_bytes": 6788448,
+      "delta_vs_control": 0.00964,
+      "delta_vs_0_prime": -0.0542
+    }
+  },
+  "elapsed_s": 269.17,
+  "certifies_zero_unknowns": false
+}

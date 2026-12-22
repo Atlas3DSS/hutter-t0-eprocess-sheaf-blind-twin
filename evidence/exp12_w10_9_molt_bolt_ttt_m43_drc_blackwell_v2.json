@@ -1,0 +1,55 @@
+{
+  "schema": "exp12_w10_9_molt_bolt_ttt_m43_drc_blackwell/v1",
+  "created_utc": "2026-12-22T01:46:22Z",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "n_params_9block": 56400128,
+  "n_params_molted_8L": 52459136,
+  "train_elapsed_s": 209.38,
+  "toggle_off_max_abs_diff": 0.0,
+  "s2_bytes": {
+    "molted_8L_weights_xz": 20226708,
+    "full_9block_3bpw_xz": 21755920,
+    "full_9block_fp16bolt_xz": 27294748,
+    "bpe_v16384_xz": 132028,
+    "molted_8L_total_s2": 20358736
+  },
+  "deploy_modes_95m_97m_bpb": {
+    "mode_a_molted_8L_n_off": 1.56087,
+    "mode_b_3bpw_bolt_n_on": 1.55646,
+    "mode_c_fp16_bolt_n_on": 1.55659,
+    "taps_3bpw_ratio": [
+      0.0708,
+      0.0564,
+      0.0486
+    ],
+    "taps_fp16_ratio": [
+      0.075,
+      0.0599,
+      0.0511
+    ]
+  },
+  "orthogonal_stack_95m_97m_bpb": {
+    "backbone_used": "molted_8L_n_off",
+    "static": 1.56086,
+    "online_ttt_rank16": 1.49968,
+    "m43_ville_only": 1.4998,
+    "online_ttt_plus_m43_ville": 1.46133,
+    "m43_hits": 198395,
+    "m43_precision_pct": 71.49,
+    "final_w_ville": 0.05
+  },
+  "online_b4_direct_rc_90m_92m": {
+    "B": 4,
+    "raw_bytes": 2000000,
+    "online_s1_bytes": 385055,
+    "online_s1_bpb": 1.54022,
+    "online_nn_bpb": 1.59123,
+    "elapsed_s": 39.87
+  },
+  "projected_1gb_MB": {
+    "molted_8L_plus_ttt_plus_m43_ville": 203.02,
+    "molted_8L_plus_b4_direct_rc": 212.89
+  },
+  "elapsed_s": 374.99,
+  "certifies_zero_unknowns": false
+}
