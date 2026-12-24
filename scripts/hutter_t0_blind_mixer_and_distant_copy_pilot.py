@@ -20,12 +20,17 @@ state machine on bytes 0..t-1; any mismatch fails immediately. certifies_zero_un
 
 from __future__ import annotations
 
+from bisect import bisect_right
 import hashlib
+from itertools import accumulate
 import math
 from typing import Any, Dict, List, Sequence, Tuple
 
 PROB_BITS = 12
 PROB_SCALE = 1 << PROB_BITS  # 4096 exact total CDF mass for deterministic range coding
+_RANGE_256: Tuple[int, ...] = tuple(range(256))
+_UNIF_256: Tuple[float, ...] = (1.0 / 256.0,) * 256
+_MATCH_BASE_256: List[float] = [0.15 / 255.0] * 256
 
 
 class RangeEncoder:
@@ -77,15 +82,8 @@ class RangeDecoder:
     def decode_symbol(self, cdf: Sequence[int], total: int = PROB_SCALE) -> int:
         self.range //= total
         target = (self.code - self.low) // self.range
-        # Binary search symbol s where cdf[s] <= target < cdf[s+1]
-        lo, hi = 0, len(cdf) - 2
-        while lo < hi:
-            mid = (lo + hi + 1) // 2
-            if cdf[mid] <= target:
-                lo = mid
-            else:
-                hi = mid - 1
-        sym = lo
+        # C-implemented stdlib binary search for symbol s where cdf[s] <= target < cdf[s+1]
+        sym = bisect_right(cdf, target, 0, len(cdf) - 1) - 1
         cum_low = cdf[sym]
         sym_freq = cdf[sym + 1] - cum_low
         self.low += cum_low * self.range
@@ -105,30 +103,27 @@ def quantize_probs_to_cdf(probs: Sequence[float], total: int = PROB_SCALE) -> Li
     assert total >= v
     # Reserve 1 count per symbol, distribute remaining (total - v) proportionally
     rem = total - v
-    s = sum(max(p, 0.0) for p in probs)
+    s = sum(p for p in probs if p > 0.0)
     if s <= 0.0:
-        scaled = [1 + rem // v for _ in range(v)]
+        scaled = [1 + rem // v] * v
     else:
-        raw = [max(p, 0.0) / s * rem for p in probs]
-        scaled = [1 + int(x) for x in raw]
+        scaled = [1 + int((p / s) * rem) if p > 0.0 else 1 for p in probs]
     diff = total - sum(scaled)
     if diff > 0:
-        # Deterministic tie-break by highest fractional part then lowest index
-        order = sorted(range(v), key=lambda i: (-probs[i], i))
+        # Deterministic tie-break by highest probability then lowest index (zero-lambda C sort)
+        idxs = _RANGE_256 if v == 256 else range(v)
+        pairs = sorted(zip((-p for p in probs), idxs))
         for k in range(diff):
-            scaled[order[k % v]] += 1
+            scaled[pairs[k % v][1]] += 1
     elif diff < 0:
-        order = sorted(range(v), key=lambda i: (probs[i], i))
-        for k in range(-diff):
-            for idx in order:
+        idxs = _RANGE_256 if v == 256 else range(v)
+        pairs = sorted(zip(probs, idxs))
+        for _ in range(-diff):
+            for _p, idx in pairs:
                 if scaled[idx] > 1:
                     scaled[idx] -= 1
                     break
-    cdf = [0]
-    acc = 0
-    for f in scaled:
-        acc += f
-        cdf.append(acc)
+    cdf = list(accumulate(scaled, initial=0))
     assert cdf[-1] == total
     return cdf
 
@@ -151,16 +146,15 @@ class CausalExpertSuite:
         # 4-byte context -> last seen position (strictly causal)
         self.ctx4_last: Dict[bytes, int] = {}
 
-    def predict_experts(self) -> List[List[float]]:
+    def predict_experts(self) -> List[Sequence[float]]:
         n = len(self.hist)
         prev = self.hist[-1] if n > 0 else 0
         tot = self.o1_tot[prev]
         e0 = [c / tot for c in self.o1[prev]]
 
-        # E1 (local <= short_mem) and E2 (distant > short_mem)
-        unif = [1.0 / 256.0] * 256
-        e1 = list(unif)
-        e2 = list(unif)
+        # E1 (local <= short_mem) and E2 (distant > short_mem); reuse T0 _UNIF_256 when unmatched
+        e1: Sequence[float] = _UNIF_256
+        e2: Sequence[float] = _UNIF_256
         if n >= 4:
             key = bytes(self.hist[-4:])
             pos = self.ctx4_last.get(key)
@@ -168,11 +162,11 @@ class CausalExpertSuite:
                 dist = n - pos
                 pred_byte = self.hist[pos + 4]
                 if dist <= self.short_mem:
-                    e1 = [0.15 / 255.0] * 256
+                    e1 = _MATCH_BASE_256.copy()
                     e1[pred_byte] = 0.85
                 elif self.enable_distant:
                     # Distant cross-article match beyond short_mem!
-                    e2 = [0.15 / 255.0] * 256
+                    e2 = _MATCH_BASE_256.copy()
                     e2[pred_byte] = 0.85
         return [e0, e1, e2]
 
@@ -204,8 +198,12 @@ class CausalMixer:
         # Predictable e-process log-wealth per expert (capped/damped mixture over uniform baseline)
         self.log_wealth = [0.0] * n_experts
 
-    def mix(self, experts: List[List[float]]) -> List[float]:
+    def mix(self, experts: Sequence[Sequence[float]]) -> List[float]:
         w = self.weights
+        if self.n == 3:
+            w0, w1, w2 = w[0], w[1], w[2]
+            e0, e1, e2 = experts[0], experts[1], experts[2]
+            return [w0 * a + w1 * b + w2 * c for a, b, c in zip(e0, e1, e2)]
         out = [0.0] * 256
         for ei in range(self.n):
             wi = w[ei]

@@ -21,6 +21,7 @@ Zero external dependencies (stdlib only). certifies_zero_unknowns = False.
 
 from __future__ import annotations
 
+from collections import deque
 from dataclasses import dataclass, field
 from fractions import Fraction
 import hashlib
@@ -364,11 +365,11 @@ def explore_tangent_sheaf(
     visited: List[str] = []
     nogood_edges: List[Tuple[str, str]] = []
     reanchor_cells: List[str] = []
-    queue: List[Tuple[str, Tuple[str, ...]]] = [(start_id, (start_id,))]
+    queue: deque[Tuple[str, Tuple[str, ...]]] = deque([(start_id, (start_id,))])
     seen = {start_id}
 
     while queue:
-        cid, path = queue.pop(0)
+        cid, path = queue.popleft()
         cell = cells[cid]
         if not budget.charge("plank", 1):
             break

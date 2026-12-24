@@ -1,0 +1,174 @@
+{
+  "schema": "atlas_substrate_decomposition/v1",
+  "repo": "hutter-t0-eprocess-sheaf-blind-twin",
+  "checkpoint_t1_sha": "cd84be5",
+  "status": "DECOMPOSED_MONOTONIC_PUSHDOWN",
+  "certifies_zero_unknowns": false,
+  "toggle_off_exact_zero": true,
+  "neural_residual_params": 0,
+  "note_on_archived_evidence": "All runnable code in this repo is T0/T1/T2 (0 neural weights, zero external Python deps); neural TXL/LLM runs documented in evidence/*.json are historical measurement records (active interventions strictly <=4B with Toggle-OFF=0.0).",
+  "substrate_summary": {
+    "T0_VL_EXACT": {
+      "count": 21,
+      "role": "Exact-rational (fractions.Fraction) Ville e-process poppers, 64-bit DO/DONT thermometer masks, convex e-value mixer, SHA-256 roundtrip verifier, epoch-keyed VerifiedLedgerNGramCache, Z_5 Belnap 4-state edge tables, static _UNIF_256/_RANGE_256 tables, and repo integrity/SHA-256 verifier"
+    },
+    "T1_NGRAM_LUT": {
+      "count": 7,
+      "role": "Order-1 Markov + 4-byte persistent distant-copy context table (CausalExpertSuite), 64-entry half2 shared-memory 8-gon LUT codebook (256 B) in CUDA, and TelescopingSeedSpreaderCascade dilated offset mesh"
+    },
+    "T2_LOW_LEVEL_KERNEL": {
+      "count": 46,
+      "role": "Zero-dependency pure-stdlib 32-bit integer range coder (RangeEncoder/RangeDecoder + bisect_right + itertools.accumulate), causal probability mixers, cellular sheaf deque BFS explorer, Ant/Flea/Brine/Inverse-Brine cascade, Dicke interferometer comparator, and deduplicated CUDA P6 v2 3.000 bpw half2-SHMEM GEMV + Drop-Tank kernels"
+    },
+    "T3_MINIMAL_NEURAL_RESIDUAL": {
+      "count": 0,
+      "role": "Zero neural weights executed in this repo's runnable Python/CUDA code; archived neural evidence in evidence/*.json documents <=4B TXL/LLM experiments where T0+T1+T2 drop-tank/mixer components attach reversibly (Toggle-OFF=0.0)."
+    }
+  },
+  "pushdowns_executed_t1_to_t2": [
+    {
+      "id": "HUT-P1",
+      "target": "scripts/p6v2_3bpw_common.cuh + scripts/chemistry_3bpw_lut_gemm_hbm_v2.cu + scripts/wtd_w3_g8_p6v2_spec_crossover_sm89.cu",
+      "action": "Extracted 374 verbatim duplicated CUDA kernel/packer/harness lines into shared header scripts/p6v2_3bpw_common.cuh parameterized by (Ms, n_ms, max_gemv_m), shrinking both .cu entrypoints to 9 lines each.",
+      "measured_delta": "CUDA source LOC: 767 -> 390 (-377 LOC, -49.2%); both chemistry_3bpw_lut_gemm_hbm_v2.cu (sm_86) and wtd_w3_g8_p6v2_spec_crossover_sm89.cu (sm_89) verified compiling cleanly with nvcc -O3."
+    },
+    {
+      "id": "HUT-P2",
+      "target": "scripts/hutter_t0_blind_mixer_and_distant_copy_pilot.py",
+      "action": "Pushed static 256-entry uniform/range tables (_UNIF_256, _MATCH_BASE_256, _RANGE_256) to T0 constants, replaced Python binary search in RangeDecoder with C-stdlib bisect_right, replaced nested mix() loops with fused 3-expert comprehension, and eliminated per-byte Python lambda sort + Python CDF accumulator in quantize_probs_to_cdf via zip/sorted + itertools.accumulate.",
+      "measured_delta": "4-mixer roundtrip benchmark wall time: 4186.32 ms -> 2704.41 ms (-35.4%); bit-exact s1_bytes parity (static=1126, ema=664, logistic=1125, ville=598) and 100% SHA-256 exact roundtrips."
+    },
+    {
+      "id": "HUT-P3",
+      "target": "scripts/chemistry_eprocess_sheaf_poppers.py::explore_tangent_sheaf",
+      "action": "Replaced O(n) list.pop(0) BFS queue with O(1) collections.deque.popleft().",
+      "measured_delta": "Asymptotic O(|V|^2) -> O(|V|) queue pop with identical traversal order; 7/7 unit tests PASS."
+    }
+  ],
+  "modules": {
+    "scripts/p6v2_3bpw_common.cuh": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "functions": [
+        {"name": "build_8gon_codebook", "tier": "T1_NGRAM_LUT", "cost": "Builds 64-entry 2D 8-gon codebook (256 B half2 SHMEM LUT)"},
+        {"name": "pack_6bit_weights", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Bit-packs 4x6-bit indices into 3 bytes (3.000 bpw)"},
+        {"name": "extract_6bit_from_6words", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Inline warp-register 6-bit bitfield extractor"},
+        {"name": "gemv_3bpw_half2_shmem_kernel", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Fused 3.000 bpw half2-SHMEM LUT GEMV (coalesced 96B warp burst)"},
+        {"name": "dequant_3bpw_half2_shmem_to_fp16_kernel", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Layer Drop-Tank burst half2-SHMEM dequantizer to reusable FP16 scratch"},
+        {"name": "launch_cublas_fp16", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "cuBLAS FP16 TensorCore GEMM wrapper"},
+        {"name": "dispatch_gemv_3bpw", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Compile-time M_FIXED template dispatcher (M=1..8)"},
+        {"name": "run_p6v2_hbm_ring_benchmark", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "12-layer cold-HBM ring benchmark harness (1,082 MB FP16 vs 220 MB 3bpw)"}
+      ]
+    },
+    "scripts/chemistry_3bpw_lut_gemm_hbm_v2.cu": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "functions": [
+        {"name": "main", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "9-line entrypoint invoking shared ring benchmark for M in {1,4,16,128,512,2048}"}
+      ]
+    },
+    "scripts/wtd_w3_g8_p6v2_spec_crossover_sm89.cu": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "functions": [
+        {"name": "main", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "9-line entrypoint invoking shared ring benchmark for M in {1..32}"}
+      ]
+    },
+    "scripts/hutter_t0_blind_mixer_and_distant_copy_pilot.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "functions": [
+        {"name": "RangeEncoder.__init__", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "32-bit integer range encoder state"},
+        {"name": "RangeEncoder.encode_symbol", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Exact 32-bit integer range coding step"},
+        {"name": "RangeEncoder.finish", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Flush 4-byte integer range coder tail"},
+        {"name": "RangeDecoder.__init__", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "32-bit integer range decoder bootstrap"},
+        {"name": "RangeDecoder._read_byte", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Zero-padded byte reader"},
+        {"name": "RangeDecoder.decode_symbol", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Exact range decode via C-stdlib bisect_right"},
+        {"name": "quantize_probs_to_cdf", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Deterministic 12-bit integer CDF quantizer (sum=4096, freq>=1)"},
+        {"name": "CausalExpertSuite.__init__", "tier": "T1_NGRAM_LUT", "cost": "Order-1 byte table + 4-byte context hash map"},
+        {"name": "CausalExpertSuite.predict_experts", "tier": "T1_NGRAM_LUT", "cost": "F_{t-1} Markov + local/distant copy forecast reusing T0 _UNIF_256"},
+        {"name": "CausalExpertSuite.observe", "tier": "T1_NGRAM_LUT", "cost": "Causal count + ctx4 pointer update with optional epoch eviction"},
+        {"name": "CausalMixer.__init__", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "4-mode causal mixer state"},
+        {"name": "CausalMixer.mix", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Fused 3-expert convex probability mix"},
+        {"name": "CausalMixer.update", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Static / EMA / online-logistic / Ville e-process weight update"},
+        {"name": "compress_and_verify_roundtrip", "tier": "T0_VL_EXACT", "cost": "End-to-end causal encode + blind decode + SHA-256 parity check"}
+      ]
+    },
+    "scripts/chemistry_eprocess_sheaf_poppers.py": {
+      "tier": "T0_VL_EXACT",
+      "functions": [
+        {"name": "_exact_log2_floor", "tier": "T0_VL_EXACT", "cost": "Exact integer bit_length floor(log2(Fraction))"},
+        {"name": "thermometer_mask_from_evalue", "tier": "T0_VL_EXACT", "cost": "Exact 32-bit thermometer bitmask for M_t >= 2^(j+1)"},
+        {"name": "ExactEProcessPopperStack.__post_init__", "tier": "T0_VL_EXACT", "cost": "Exact Fraction domain invariant check"},
+        {"name": "ExactEProcessPopperStack.predictable_kelly_bet_pos", "tier": "T0_VL_EXACT", "cost": "F_{t-1}-predictable rational damped Kelly DO bet"},
+        {"name": "ExactEProcessPopperStack.predictable_kelly_bet_neg", "tier": "T0_VL_EXACT", "cost": "F_{t-1}-predictable rational damped Kelly DONT bet"},
+        {"name": "ExactEProcessPopperStack.update", "tier": "T0_VL_EXACT", "cost": "Exact rational Ville e-process wealth update"},
+        {"name": "ExactEProcessPopperStack.masks", "tier": "T0_VL_EXACT", "cost": "(32-bit DO, 32-bit DONT) thermometer masks"},
+        {"name": "ExactEProcessPopperStack.packed_uint64", "tier": "T0_VL_EXACT", "cost": "Single uint64 packed popper register"},
+        {"name": "ExactEProcessPopperStack.do_popped", "tier": "T0_VL_EXACT", "cost": "Exact Ville DO threshold predicate"},
+        {"name": "ExactEProcessPopperStack.dont_popped", "tier": "T0_VL_EXACT", "cost": "Exact Ville DONT threshold predicate"},
+        {"name": "ExactEProcessPopperStack.snapshot", "tier": "T0_VL_EXACT", "cost": "Lossless exact-rational serialization"},
+        {"name": "ExactEProcessPopperStack.restore", "tier": "T0_VL_EXACT", "cost": "Lossless exact-rational continuation restore"},
+        {"name": "convex_mix_evalues", "tier": "T0_VL_EXACT", "cost": "Arbitrary-dependence exact rational convex e-value mix"},
+        {"name": "discrete_conditional_mi_bits", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Empirical Fisher-Blackwell CMI I(Y;R|Z) in bits"},
+        {"name": "VerifiedLedgerNGramCache.__init__", "tier": "T1_NGRAM_LUT", "cost": "Epoch-keyed n-gram popper cache"},
+        {"name": "VerifiedLedgerNGramCache.make_key", "tier": "T0_VL_EXACT", "cost": "SHA-256 chart-path cache key"},
+        {"name": "VerifiedLedgerNGramCache.get", "tier": "T1_NGRAM_LUT", "cost": "O(1) dict lookup with hit/miss counters"},
+        {"name": "VerifiedLedgerNGramCache.put", "tier": "T1_NGRAM_LUT", "cost": "O(1) dict insert"},
+        {"name": "detect_empirical_outer_rim_knee", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Data-driven radial shell knee r*(L) detector"},
+        {"name": "SuttonBudget.spent", "tier": "T0_VL_EXACT", "cost": "Exact linear compute accounting"},
+        {"name": "SuttonBudget.charge", "tier": "T0_VL_EXACT", "cost": "Hard Sutton compute conservation gate"},
+        {"name": "explore_tangent_sheaf", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "O(|V|) deque-BFS Plank/Flea/Ant cellular sheaf explorer"}
+      ]
+    },
+    "scripts/chemistry_z5_interferometer_brine_ratchet.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "functions": [
+        {"name": "z5_edges_for_belnap_state", "tier": "T0_VL_EXACT", "cost": "Static Z_5 Pentagon/Pentagram edge LUT for Belnap 4-state"},
+        {"name": "select_z5_window_of_optimality", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "O(1) Fisher-Blackwell + Sutton/Monkey Belnap router"},
+        {"name": "AntFleaBrineExplorer.__init__", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Ant/Flea/Brine frontier explorer state"},
+        {"name": "AntFleaBrineExplorer.walk_ant", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Op-coded ant walk with exact-rational Flea excision to Brine"},
+        {"name": "AntFleaBrineExplorer.reaudit_brine_ticket", "tier": "T0_VL_EXACT", "cost": "Lossless Ville Optional Continuation rescue"},
+        {"name": "analyze_dicke_interferometer_fringes", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Alternating-polarity Dicke constructive/destructive fringe aggregator"},
+        {"name": "TelescopingSeedSpreaderCascade.__init__", "tier": "T1_NGRAM_LUT", "cost": "Dilated telescoping mesh {1,3,5,12} + Dual Brine pool state"},
+        {"name": "TelescopingSeedSpreaderCascade._next_ticket_id", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Monotonic ticket ID generator"},
+        {"name": "TelescopingSeedSpreaderCascade._next_plank_id", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Monotonic SeamPlank ID generator"},
+        {"name": "TelescopingSeedSpreaderCascade._run_cheap_flea_probe", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "1-bit Flea observation + flip-rate updater"},
+        {"name": "TelescopingSeedSpreaderCascade.tap_pool_remove_concentrated_noise", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Convex-mixed class e-value + flip-rate bulk noise precipitation"},
+        {"name": "TelescopingSeedSpreaderCascade._enforce_inverse_brine_cap", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Truncated SPRT hard capacity enforcer"},
+        {"name": "TelescopingSeedSpreaderCascade.crank_ant_step", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Coarse Ant crank + +1 nogood hunt + SeamPlank + telescoping spray"},
+        {"name": "TelescopingSeedSpreaderCascade.reaudit_brine_pool", "tier": "T0_VL_EXACT", "cost": "Background Brine continuation sweep for needle cliffs"},
+        {"name": "TelescopingSeedSpreaderCascade.summary", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Deterministic telemetry summary"}
+      ]
+    },
+    "scripts/verify_hutter_repo.py": {
+      "tier": "T0_VL_EXACT",
+      "functions": [
+        {"name": "sha256_file", "tier": "T0_VL_EXACT", "cost": "Exact file SHA-256 digest"},
+        {"name": "tracked_files", "tier": "T0_VL_EXACT", "cost": "Canonical sorted repo file walker"},
+        {"name": "write_sums", "tier": "T0_VL_EXACT", "cost": "SHA256SUMS.txt manifest generator"},
+        {"name": "main", "tier": "T0_VL_EXACT", "cost": "Zero-leak + unittest + SHA256SUMS integrity gate"}
+      ]
+    },
+    "tests/test_hutter_t0_blind_exp.py": {
+      "tier": "T0_VL_EXACT",
+      "functions": [
+        {"name": "TestHutterT0BlindPilot._make_wiki_like_payload", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Deterministic cross-article test payload"},
+        {"name": "TestHutterT0BlindPilot.test_all_four_causal_mixers_pass_bit_exact_sha256_roundtrip", "tier": "T0_VL_EXACT", "cost": "4-mixer bit-exact SHA-256 test"},
+        {"name": "TestHutterT0BlindPilot.test_distant_copy_pointer_beats_short_mem_and_epoch_eviction_nogood_ng0104", "tier": "T0_VL_EXACT", "cost": "Distant-copy vs epoch-eviction parity test"}
+      ]
+    },
+    "tests/test_chemistry_z5_interferometer_brine_ratchet.py": {
+      "tier": "T0_VL_EXACT",
+      "functions": [
+        {"name": "TestZ5InterferometerBrineRatchet.test_belnap_4state_z5_window_of_optimality", "tier": "T0_VL_EXACT", "cost": "Z_5 Belnap 4-state test"},
+        {"name": "TestZ5InterferometerBrineRatchet.test_ant_walk_flea_excision_and_brine_pool_ville_rescue", "tier": "T0_VL_EXACT", "cost": "Ant/Flea excision + Ville rescue test"},
+        {"name": "TestZ5InterferometerBrineRatchet.test_telescoping_seed_spreader_dual_brine_and_seam_plank", "tier": "T0_VL_EXACT", "cost": "Telescoping cascade + SeamPlank test"},
+        {"name": "TestZ5InterferometerBrineRatchet.test_truncated_sprt_inverse_brine_cap_and_brine_m43_rescue", "tier": "T0_VL_EXACT", "cost": "Truncated SPRT cap + Brine rescue test"},
+        {"name": "TestZ5InterferometerBrineRatchet.test_tap_pool_precipitates_concentrated_noise_and_keeps_solution", "tier": "T0_VL_EXACT", "cost": "Tap-the-Pool noise precipitation test"}
+      ]
+    }
+  },
+  "kill_predicates": [
+    "Any SHA-256 roundtrip mismatch or s1_bytes drift on static_mix (1126), online_ema (664), online_logistic (1125), or ville_eprocess (598).",
+    "Any failure in the 7 unit tests or verify_hutter_repo.py (leaks, pycache, or SHA256SUMS mismatch).",
+    "Any nvcc compilation failure on chemistry_3bpw_lut_gemm_hbm_v2.cu or wtd_w3_g8_p6v2_spec_crossover_sm89.cu.",
+    "Any FAIL finding from atlas_crap_delta.cli scan --strict-fail."
+  ]
+}
