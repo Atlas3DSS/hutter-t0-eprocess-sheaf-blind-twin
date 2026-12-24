@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Generic local-path guard + SHA-256 digests of forbidden internal identifiers
 # (avoids embedding plaintext private codenames inside public verifier scripts).
-FORBIDDEN_PATH_RE = re.compile(r"/home/[A-Za-z0-9_.-]+/")
+FORBIDDEN_PATH_RE = re.compile(r"/(?:home|mnt)/[A-Za-z0-9_.-]+/")
 FORBIDDEN_TOKEN_SHA256 = {
     "7a36bf07519a231935185e0827c1641117d1c7f0d41bf87e617509412d2ac1ee",
     "2c7a92cb7e394033f87f2e2367e787e997111ac5c2cbf8fd6fb1531f92e1be53",

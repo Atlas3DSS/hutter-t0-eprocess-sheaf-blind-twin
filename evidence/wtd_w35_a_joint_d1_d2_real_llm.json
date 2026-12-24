@@ -3,7 +3,7 @@
   "seam": "D1_PREFILL__VS__D2_INITIALIZATION",
   "created_utc": "2026-12-22T00:44:35Z",
   "gpu": "Tesla V100-PCIE-32GB",
-  "model": "/mnt/nvme/models/Qwen3.5-4B",
+  "model": "Qwen/Qwen3.5-4B",
   "arms": {
     "fp16_weights__fp16_kv": {
       "policy": "fp16_oracle",

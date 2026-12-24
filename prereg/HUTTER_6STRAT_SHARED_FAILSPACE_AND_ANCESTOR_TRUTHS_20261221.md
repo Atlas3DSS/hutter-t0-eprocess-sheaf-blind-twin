@@ -42,7 +42,7 @@ We walk the 4 Dogs strictly over these **6 modern strategies**, align every shar
 
 ---
 
-## 3. Live `W10-10` 6-GPU Silicon Results (`quincy` 6× Tesla V100-PCIE-32GB — ALL `6/6` `exit 0`, `Toggle-OFF = 0.0`)
+## 3. Live `W10-10` 6-GPU Silicon Results (6× Tesla V100-PCIE-32GB — ALL `6/6` `exit 0`, `Toggle-OFF = 0.0`)
 
 Every arm trained & evaluated on strictly unseen `enwik8` `95M..97M` with exact `amax`-matched `3.000 bpw` $A_2$ `6-gon` QAT/STE (`Molt-the-Bolt 8+1=9 -> Molted 8L`), `Duda (2009)` `rANS` entropy-coded weights (`2.798–2.821 bpw`), and strictly $F_{t-1}$-causal Zero-`S2` Ancestor Monads (`certifies_zero_unknowns: false`):
 
@@ -57,7 +57,7 @@ Every arm trained & evaluated on strictly unseen `enwik8` `95M..97M` with exact 
 
 ---
 
-## 4. Live `W10-11` Flagship & Real-LLM Scaling-Knee Results (`Blackwell PRO 6000` + `quincy` V100s — `Toggle-OFF = 0.0`)
+## 4. Live `W10-11` Flagship & Real-LLM Scaling-Knee Results (`Blackwell PRO 6000` + `Tesla V100-PCIE-32GB` — `Toggle-OFF = 0.0` for `<=4B` active arms)
 
 Scaling the surviving `W10-10` primitives (`3:1` Hybrid `L=1024` + `320 B` bijective XML-peel + Molt-the-Bolt `3.000 bpw` $A_2$ `6-gon` `Duda rANS` + Zero-`S2` Ancestor Monads) and auditing 4 real frozen LLMs (`certifies_zero_unknowns: false`):
 
@@ -66,5 +66,5 @@ Scaling the surviving `W10-10` primitives (`3:1` Hybrid `L=1024` + `320 B` bijec
 | **W10-11A** (`w10_11_A_hutter52m_bw.json`) | `RTX PRO 6000 Blackwell` · `52.5M` `3:1` Hybrid `L=1024` + `320 B` XML-peel (`tok/B=0.2893`, `300s`) | `static 1.39392` -> `mix_fixed_g015 1.34489 bpb` (`S2_rANS = 19.70 MB` @ **`2.7794 bpw`**, `Toggle-OFF = 0.0`). **Projected `1 GB` (`1×` rANS) = `189.06 MB`** (`2×` double-rent = `208.89 MB`; `100 MB` = `36.75 MB`). | **New all-time Hutter projection (`-13.96 MB` below `W10-9 v2` `203.02 MB`)** in `5 min` single-GPU training. **Honest `S=0` mixing regime shift:** at `1.39 bpb`, order-2/3 `PPM*` (`24–32%` prec) trips `Ville` `264,219` times so `mix_fixed_g015` (`1.34489`) beats `LO+V` (`1.36183`); only high-order `n>=6` exact copies (`66–90%` prec) + fast-weights survive as base models strengthen! |
 | **W10-11I** (`w10_11_I_hutter9m.json`) | `Tesla V100-32GB` · `9.2M` CPU-legal `3:1` Hybrid `L=1024` + `320 B` XML-peel (`2400` steps, `tok/B=0.3138`) | `static 1.60180` -> `mix_fixed_g015 1.50232` / `LO+V 1.50404 bpb` (`S2_rANS = 3.45 MB` weights + `0.06 MB` BPE/XML = **`3.52 MB`** @ **`2.7660 bpw`**). **Projected `1 GB` = `191.52 MB` (`1×`) / `195.04 MB` (`2×`)**; **Projected `100 MB` = `22.32 MB`!** | **Rissanen MDL double-rent law live on silicon:** under `2×` Hutter binary rent, the `5.7×` smaller CPU-legal `9.2M` model (`195.04 MB`) **crushes `52.5M` (`208.89 MB`) by `-13.85 MB`** and sets a new `100 MB` record (`22.32 MB`) inside the `~104 µs/B` single-core CPU ceiling! |
 | **W10-11H** (`w10_11_H.json`) | `Tesla V100-32GB` · Frozen `Qwen3.5-4B` & `Llama-3-3B` Zero-`S2` streaming (`250 KB` unseen `enwik8`) | `Qwen3.5-4B`: `0.74531 -> 0.73231 bpb` (`-0.01300 bpb`, `0 B` S2); `Llama-3-3B`: `0.76917 -> 0.75313 bpb` (`-0.01604 bpb`, `0 B` S2). | Confirms strong-LLM regime shift: `Ville (1939)` tripped **`99.9%` (`31,025/31,051`)** to block weak low-order `PPM*` (`+0.030` raw drag), while `Herbster–Warmuth Fixed-Share` (`0.73295`) + order-8/12 copies (`76–82%` prec) + `Hinton–Plaut` fast-weights drove clean gain. |
-| **W10-11G** (`w10_11_G.json`) | `Tesla V100-32GB` · 4 Real LLMs (`3.000 bpw` `WHT64+8-gon` PTQ + Early/Mid/Late `25%` FFN-skip knees) | `Qwen3.5-4B` (`32L`): FP16 `33.54 -> 45.46` (`KL=0.219`), middle `25%` skip `+0.601` vs early `+5.030` (**`8.4×` safer!**). `Qwen2.5-7B` (`28L`): `33.62 -> 49.29` (`KL=0.460`), middle `+1.511` vs early `+9.059` (**`6.0×` safer!**). **`Llama-3-3B` (`28L`): brutal PTQ cliff `48.77 -> 266.06` (`KL=1.660`, `7.6×` worse than `Qwen3.5-4B`)!** | Empirically maps the **architectural scaling knees**: `Qwen3.5-4B` tolerates `3.000 bpw` + middle-collar skip cleanly, whereas `Llama-3-3B` strictly requires QAT/Fleas before `3.000 bpw` compression. |
+| **W10-11G** (`w10_11_G.json`) | `Tesla V100-32GB` · 3 active `<=4B` LLMs + 1 archived pre-cap `7B` record (`3.000 bpw` `WHT64+8-gon` PTQ + Early/Mid/Late `25%` FFN-skip knees) | `Qwen3.5-4B` (`32L`): FP16 `33.54 -> 45.46` (`KL=0.219`), middle `25%` skip `+0.601` vs early `+5.030` (**`8.4×` safer!**). **`Llama-3-3B` (`28L`): brutal PTQ cliff `48.77 -> 266.06` (`KL=1.660`, `7.6×` worse than `Qwen3.5-4B`)!** *(Archived pre-`<=4B`-cap historical entry, no active `Toggle-OFF=0.0` claim: `Qwen2.5-7B` `28L` `33.62 -> 49.29`, `KL=0.460`, middle `+1.511` vs early `+9.059`.)* | Empirically maps the **architectural scaling knees** (`<=4B` active policy scope): `Qwen3.5-4B` tolerates `3.000 bpw` + middle-collar skip cleanly, whereas `Llama-3-3B` strictly requires QAT/Fleas before `3.000 bpw` compression. |
 

@@ -3,7 +3,7 @@
   "dog": "D4_DECODE",
   "created_utc": "2026-12-22T00:44:48Z",
   "gpu": "Tesla V100-PCIE-32GB",
-  "model": "/mnt/nvme/models/Qwen3.5-4B",
+  "model": "Qwen/Qwen3.5-4B",
   "overall_summary": {
     "stock_greedy_1tok": {
       "overall_tok_per_s": 20.35,

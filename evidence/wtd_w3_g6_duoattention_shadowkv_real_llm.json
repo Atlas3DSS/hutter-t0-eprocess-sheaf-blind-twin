@@ -3,7 +3,7 @@
   "seam": "D3_FAT_MIDDLE_CONSOLIDATION__VS__D4_DECODE",
   "created_utc": "2026-12-22T00:22:07Z",
   "gpu": "Tesla V100-PCIE-32GB",
-  "model": "/mnt/nvme/models/Qwen3.5-4B",
+  "model": "Qwen/Qwen3.5-4B",
   "kv_head_grid_shape": [
     8,
     4

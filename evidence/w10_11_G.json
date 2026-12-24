@@ -4,9 +4,17 @@
   "created_utc": "2026-12-22T02:32:23Z",
   "gpu": "Tesla V100-PCIE-32GB",
   "certifies_zero_unknowns": false,
+  "active_intervention_policy": {
+    "max_active_params_b": 4.0,
+    "toggle_off_required_for_active_interventions": true,
+    "toggle_off_parity_status": "diagnostic_ptq_ffn_skip_probe_no_active_deployment_claim",
+    "archived_exceeds_4b_models": [
+      "Qwen/Qwen2.5-7B-Instruct"
+    ]
+  },
   "scaling_knees_4models": [
     {
-      "model": "/mnt/nvme/models/Qwen3.5-0.8B",
+      "model": "Qwen/Qwen3.5-0.8B",
       "model_type": "qwen3_5",
       "n_layers": 24,
       "quantized_mlp_linears": 72,
@@ -105,7 +113,7 @@
       }
     },
     {
-      "model": "/mnt/nvme/models/Qwen3.5-4B",
+      "model": "Qwen/Qwen3.5-4B",
       "model_type": "qwen3_5",
       "n_layers": 32,
       "quantized_mlp_linears": 96,
@@ -160,6 +168,10 @@
     },
     {
       "model": "Qwen/Qwen2.5-7B-Instruct",
+      "policy_status": "archived_pre_4b_cap_historical_only",
+      "active_deployment_claim": false,
+      "toggle_off_parity_status": "unverified_archived_exceeds_4b_cap",
+      "policy_note": "Archived pre-<=4B-cap historical diagnostic record preserved without deletion; non-compliant with active <=4B intervention cap and carries no active Toggle-OFF=0.0 deployment claim.",
       "model_type": "qwen2",
       "n_layers": 28,
       "quantized_mlp_linears": 84,

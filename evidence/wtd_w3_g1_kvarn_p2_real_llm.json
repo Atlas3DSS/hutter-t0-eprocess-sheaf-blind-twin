@@ -3,7 +3,7 @@
   "dog": "D1_PREFILL",
   "created_utc": "2026-12-22T00:22:43Z",
   "gpu": "Tesla V100-PCIE-32GB",
-  "model": "/mnt/nvme/models/Qwen3.5-4B",
+  "model": "Qwen/Qwen3.5-4B",
   "n_needle_prompts": 12,
   "arms": {
     "fp16_oracle": {

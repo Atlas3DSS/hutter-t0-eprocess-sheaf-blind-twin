@@ -33,11 +33,11 @@ Rather than assuming our last-best Hutter setup (`Stage 3D-2`: `148.82 MB` proje
   - **`persistent_distant`**: `static=3.7561 | ema=3.5599 | log=3.7559 | ville=3.4649 bpb` (`-0.865 bpb` static / `-0.362 bpb` `ville` from persistent distant copy; **`ville_eprocess` beat every mixer across all 3 memory tiers by `-0.093..-0.794 bpb`**).
 - **Track B (`25 MB` Continuous Stream `65M..90M`, Quintile `Q1..Q5` PPT Survival vs Random Init):**
   - Total `S1`: `rand=2.31406 bpb` vs `ppt=2.25924 bpb` (`-0.05482 bpb` net win over `25 MB`).
-  - **Monotonic Quintile Decay:** `Q1..Q5` PPT NN gain = `[+1.26165, +0.03600, +0.01443, +0.00588, +0.00315] bpb` — proves PPT is a strong cold-start warmup reducer, NOT a permanent asymptotic wall-breaker on `1 GB enwik9`.
-- **Track C (`3.000 bpw` PTQ on trained `enwik8` TXL, BF16=`2.80924 bpb`, unseen `95M..97M` — `MSE != KL` Proof):**
+  - **Monotonic Quintile Decay:** `Q1..Q5` PPT NN gain = `[+1.26165, +0.03600, +0.01443, +0.00588, +0.00315] bpb` — measured on this `25 MB` `enwik8` slice (`65M..90M`), indicating PPT is a strong cold-start warmup reducer rather than a persistent asymptotic gain on this stream.
+- **Track C (`3.000 bpw` PTQ on trained `enwik8` TXL, BF16=`2.80924 bpb`, unseen `95M..97M` — `MSE != KL` Measurement):**
   - `6gon_uniform_weyl_a2`: `w_mse=0.00896` | `unseen_bpb=5.14233` (`+2.333` vs BF16) | `s2_xz=4,477,316 B` | `proj_1GB=647.33 MB`
   - **`8gon_matched_shells` (`0 B`):** `w_mse=0.00811` | **`unseen_bpb=4.71167` (`-0.431 bpb` / `-53.76 MB` better than flat `6-gon`!)** | `s2_xz=4,546,808 B` (`+69.5 KB` entropy offset) | **`proj_1GB=593.57 MB` (PTQ Winner)**
-  - `kmeans64_s2_accounted` (`+512 B`): **lowest `w_mse=0.00764`**, yet **worse unseen KL (`4.89355 bpb`, `+22.74 MB` worse than `8-gon`)** — live silicon proof that weight L2 MSE does not order cross-entropy KL under PTQ.
+  - `kmeans64_s2_accounted` (`+512 B`): **lowest `w_mse=0.00764`**, yet **worse unseen KL (`4.89355 bpb`, `+22.74 MB` worse than `8-gon`)** — measured on this slice, showing that weight L2 MSE does not order cross-entropy KL under PTQ.
 
 ### 2. `W10-3` Fair-Matched `3.000 bpw` QAT/STE 4-Arm Arena (`RTX 3090`, 1,200 Steps on `10M..50M` — PTQ vs QAT Phase-Reversal!)
 
@@ -48,7 +48,7 @@ Rather than assuming our last-best Hutter setup (`Stage 3D-2`: `148.82 MB` proje
 | **`6gon_uniform_weyl_a2_qat` (`0 B`)** | `0.00711` | `1.91373 bpb` (`+0.0156`) | `1.81795 bpb` (`+0.0107`) | **`5,704,844 B`** (`-124.5 KB`) | `233,011,786 B` (**#1 Static** `244.98 MB`) |
 | **`8gon_matched_shells_qat` (`0 B`)** | `0.00644` | `1.91649 bpb` (`+0.0184`) | `1.81930 bpb` (`+0.0120`) | `5,828,748 B` | `233,304,440 B` (#3 under QAT) |
 
-- **Empirical Regime Split Proved:** QAT/STE collapses the `3.000 bpw` KL gap vs BF16 from `+1.90 bpb` (PTQ) down to **`+0.0088 bpb` (`99.5%` recovery)** and beats full BF16 by **`-13.54 MB`** net projected `S1 + S2`. Crucially, **PTQ and QAT invert the lattice winner**: `8gon_matched_shells` wins frozen-weight PTQ (`-0.431 bpb`), whereas under QAT/STE, **`kmeans64_s2_accounted_qat`** wins online streaming (`232.90 MB`) and flat **`6gon_uniform_weyl_a2_qat`** wins `.xz S2` entropy (`-124.5 KB`) and static `S1+S2` (`244.98 MB`).
+- **Measured Empirical Regime Split (`enwik8`, `1,200` steps, `11.41M`):** QAT/STE collapses the `3.000 bpw` KL gap vs BF16 from `+1.90 bpb` (PTQ) down to **`+0.0088 bpb` (`99.5%` recovery)** and beats full BF16 by **`-13.54 MB`** net projected `S1 + S2`. Crucially, **PTQ and QAT invert the lattice winner on this slice**: `8gon_matched_shells` wins frozen-weight PTQ (`-0.431 bpb`), whereas under QAT/STE, **`kmeans64_s2_accounted_qat`** wins online streaming (`232.90 MB`) and flat **`6gon_uniform_weyl_a2_qat`** wins `.xz S2` entropy (`-124.5 KB`) and static `S1+S2` (`244.98 MB`).
 
 ### 3. `W10-4 v2` Static PTQ Titrated Dither & Cross-Seam Error Diffusion Falsifier (`RTX 3090`, 3-Seed Verification)
 
@@ -62,7 +62,7 @@ Rather than assuming our last-best Hutter setup (`Stage 3D-2`: `148.82 MB` proje
 - **Part B (External VL 3-Gram $\to$ Dense `6×8×8` Cube-Map Drop Tank + UV Seam Titration + Dual-Polarity Collar Bolts):**
   - Attaching a `1,536 B` `6×8×8` Cube Map (`135` active texels, `0.052 µs/hit`, `28.55%` VL hit rate over `665,600` strictly unseen tokens `95M..97M`) dropped the lean `3.000 bpw` fuselage from `1.91286 bpb` to **`1.89950 bpb` (`-0.01336 bpb`)** — recovering `90%` of the remaining quantization gap vs BF16 (`1.89813 bpb`), with **exact O(1) jettison** back to `1.91286 bpb` (`jettison_exact_zero_drag: true`).
   - Sub-texel UV seam titration (`sigma_uv = 0.15`) beat hard nearest-texel snap on `3/3` seeds (`1.89944` `[1.89944, 1.89942, 1.89946]` vs `1.89950`, `-0.00006 bpb`).
-  - **Win-Close Collar Bolt** (`tot >= 12 & purity >= 0.90`) fired `35,805` times at **`96.936%` empirical precision (`3.064%` false-win rate)**; hard-threshold Fail-Close clipping moderate-support hits (`tot < 6 | purity < 0.65`) sacrificed half the cube-map gain (`-0.00650` vs `-0.01342 bpb`), proving Fail-Close belongs strictly on hard invariant breaches rather than overriding calibrated cube-map texels.
+  - **Win-Close Collar Bolt** (`tot >= 12 & purity >= 0.90`) fired `35,805` times at **`96.936%` empirical precision (`3.064%` false-win rate)**; hard-threshold Fail-Close clipping moderate-support hits (`tot < 6 | purity < 0.65`) sacrificed half the cube-map gain (`-0.00650` vs `-0.01342 bpb`), indicating on this slice that Fail-Close belongs strictly on hard invariant breaches rather than overriding calibrated cube-map texels.
 
 ### 5. `P6 v2` Multi-Architecture Cold-HBM `3.000 bpw` CUDA Kernel (`1,082 MB` Ring > Blackwell `96 MB` L2)
 
@@ -83,7 +83,7 @@ Real cold-HBM multi-layer ring (`12 × (4096 × 11008)` = `1,082.13 MB` FP16 vs 
   - `bf16_46m_control`: `static = 1.57334` | `online B=4 = 1.54191` | `s2_xz = 64.49 MB` | `proj_1GB_B4 = 257.37 MB`.
   - `kmeans64_46m_3bpw_qat` (`+512 B`): `static = 1.59338` | `online B=4 = 1.55363` | `s2_xz = 18.34 MB` (`-46.15 MB`) | `proj_1GB_B4 = 212.68 MB`.
   - **`6gon_46m_3bpw_qat` (`0 B`):** `static = 1.59346` | `online B=4 = 1.55441` | `online B=1 = 1.59608` | **`s2_xz = 17.89 MB` (`-452 KB` smaller than `kmeans64`)** | **`proj_1GB_B4 = 212.32 MB` (#1, `-45.04 MB` vs BF16!)**.
-  - **Async CPU Chinese-Typewriter Fixed-Lag Mid-Air Refuel (`45.92M` `kmeans64`):** `99.84%` overlap (`0.709 ms` GPU bubble across `1,667.84 ms` GPU / `454.97 ms` CPU, `fixed_lag_det_sha256 = a247e20b9d28ee07`); cut static `1.59319 -> 1.58545 bpb` (`-0.00774 bpb` for `1,536 B` Cube Map). Win-Close bolt fired `47,674` times at `94.681%` precision, saving `25.25%` Step-2 compute, while proving untrained cold loop-2 reuse perturbs logits (`+0.00041 bpb`) and requires loop-aware QAT training.
+  - **Async CPU Chinese-Typewriter Fixed-Lag Mid-Air Refuel (`45.92M` `kmeans64`):** `99.84%` overlap (`0.709 ms` GPU bubble across `1,667.84 ms` GPU / `454.97 ms` CPU, `fixed_lag_det_sha256 = a247e20b9d28ee07`); cut static `1.59319 -> 1.58545 bpb` (`-0.00774 bpb` for `1,536 B` Cube Map). Win-Close bolt fired `47,674` times at `94.681%` precision, saving `25.25%` Step-2 compute, while showing on this slice that untrained cold loop-2 reuse perturbs logits (`+0.00041 bpb`) and requires loop-aware QAT training.
 - **`P2/P3/P4` Prefill Silicon Probes (`Tesla V100`, `1.16s`):** `P2` depth-ramp `2/8 -> 3/8 -> 4/8` KV rim cut deep-4L rel-L2 error `2.58×` vs static `2/8` (`0.0790 -> 0.0306`, `cos = 0.9987`); `P3` canonical-prefix Radix split raised cache hits `0% -> 86.9%` (`2.93×` TTFT speedup); `P4` `+log(k)` multiplicity-weighted pointer dedup achieved `1.32e-6` rel-L2 invariance at `8.50×` KV compression vs `0.4865` naive corruption.
 
 ### 7. `W10-6` Stage α1 Middle-Layer Loop Falsifier (`Blackwell PRO 6000`, `337.1s`, `0 B` swap)
@@ -107,7 +107,7 @@ Tests `8L` `3.000 bpw 6-gon` (`17.33M`, `6.62 MB` S2, `+25.5 KB` for 4-slot `BLE
 - [prereg/MTD_FALLOUT_4BIT_BOARD.md](prereg/MTD_FALLOUT_4BIT_BOARD.md) — Public synthesis of the blind 2×2 symmetric audit (`24` nogoods, `20` tensions, `16` missing 1-bit observables; zero conclusions).
 - [prereg/Z5_PENTAGON_PENTAGRAM_INTERFEROMETER_FRINGES.md](prereg/Z5_PENTAGON_PENTAGRAM_INTERFEROMETER_FRINGES.md) — 5-round alternating-polarity `Z_5` Pentagon $\leftrightarrow$ Pentagram Dicke interferometer fringe table (`20/20` blind cells).
 - [prereg/PREREG_HUTTER_T0_BLIND_EXP.json](prereg/PREREG_HUTTER_T0_BLIND_EXP.json) — Locked Stage-0 strictly blind experimental protocol.
-- [evidence/](evidence/) — Live measured `W10-2`, `W10-3`, `W10-3B`, `W10-4 v2`, `W10-5` (`45.92M`), `W10-6` (Stage α1 loop), `W10-7` (Stage α2 Collar ISA + M43 Ville head), `P2/P3/P4`, and 4-GPU `P6 v2` cold-HBM CUDA JSON evidence (`13` files).
+- [evidence/](evidence/) — Live measured JSON evidence (`41` tracked files): `W10-2`, `W10-3`, `W10-3B`, `W10-4 v2`, `W10-5` (`45.92M`), `W10-6` (Stage α1 loop), `W10-7` (Stage α2 Collar ISA + M43 Ville head), `W10-9` / `W10-9b` (Molt-the-Bolt & precision ablation), `W10-10` (6-GPU Arms `A..F`), `W10-11` (`A`, `G`, `H`, `I`), `P2/P3/P4`, 4-GPU `P6 v2` cold-HBM CUDA runs, and Walking-the-Dogs Wave 3 / 3.5 / 4 artifacts (`WALKING_THE_DOGS_WAVE3_MASTER_SYNTHESIS.json`, `wtd_w3_g1..g9`, `wtd_w35_a..c`, `wtd_w4_*`).
 - [scripts/chemistry_3bpw_lut_gemm_hbm_v2.cu](scripts/chemistry_3bpw_lut_gemm_hbm_v2.cu), [scripts/hutter_t0_blind_mixer_and_distant_copy_pilot.py](scripts/hutter_t0_blind_mixer_and_distant_copy_pilot.py), [scripts/chemistry_eprocess_sheaf_poppers.py](scripts/chemistry_eprocess_sheaf_poppers.py), [scripts/chemistry_z5_interferometer_brine_ratchet.py](scripts/chemistry_z5_interferometer_brine_ratchet.py) — Verified CUDA `3.000 bpw` kernel, causal mixers, anytime e-process poppers, `Z_5` router, and `TelescopingSeedSpreaderCascade` + `Tap-the-Pool` implementation.
 - [tests/test_hutter_t0_blind_exp.py](tests/test_hutter_t0_blind_exp.py), [tests/test_chemistry_z5_interferometer_brine_ratchet.py](tests/test_chemistry_z5_interferometer_brine_ratchet.py), & [scripts/verify_hutter_repo.py](scripts/verify_hutter_repo.py) — Deterministic tests (`7/7` PASS) and repository integrity verifier.
 
@@ -122,3 +122,4 @@ sha256sum -c SHA256SUMS.txt
 
 - Full `1 GB enwik9` runs of `T0 -> T1 -> T2 -> T3` at `45M+` parameters have not yet executed; zero projected sub-`115.49 MB` claims are made here (`certifies_zero_unknowns: false`).
 - `W10-3` QAT/STE measurements ran on `11.41M` parameters (`1,200` steps); scaling behavior at `45M+` parameters across full `1 GB` streams remains to be verified experimentally.
+- **Historical `>4B` Policy Quarantine:** Active model/activation interventions in this repository are scoped strictly to `<= 4B` models with explicit `Toggle-OFF = 0.0` reversibility verification. The `Qwen/Qwen2.5-7B-Instruct` diagnostic entry inside [evidence/w10_11_G.json](evidence/w10_11_G.json) is quarantined as an archived pre-`<=4B`-cap historical measurement (`policy_status: archived_pre_4b_cap_historical_only`) with no active deployment or `Toggle-OFF = 0.0` claim.
